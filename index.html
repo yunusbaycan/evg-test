@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1821">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230F1821%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2214%22 fill=%22%236EA4EA%22 text-anchor=%22middle%22%3EEvG%3C/text%3E%3C/svg%3E">
+<title>EvG test v0.1</title>
+<meta name="description" content="EvG test v0.1 — ERP, SCM, QMS, CRM, HCM ve EHS modüllerini seri üretim bandı olan fabrikalar için tek platformda toplayan, mavi ve beyaz yaka verimliliğini hesaplayan tıklanabilir demo.">
+<meta property="og:title" content="EvG test v0.1">
+<meta property="og:description" content="14 sistem, 146 modül, seri üretim bandı, rol bazlı ekranlar ve canlı verimlilik hesabı. Tüm veriler örnektir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --surface-2:#F5F7F9; --ink:#121B25; --ink-2:#4B5867; --ink-3:#77838F;
+  --line:#D9DFE5; --line-2:#E8ECF0;
+  --nav-bg:#0F1821; --nav-ink:#C7D1DB; --nav-mute:#7A8896; --nav-hover:#18242F; --nav-line:#1E2B37;
+  --good:#1B7F47; --good-bg:#E3F3EA; --warn:#9A6700; --warn-bg:#FBF0D5; --bad:#B42D24; --bad-bg:#FBE5E2; --info:#2558A0; --info-bg:#E2ECF8;
+  --f-disp:"Archivo","Arial Narrow",Arial,sans-serif; --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --r:6px; --shadow:0 1px 2px rgba(16,24,33,.06),0 4px 16px rgba(16,24,33,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0A1016; --surface:#111921; --surface-2:#16202A; --ink:#E5EBF1; --ink-2:#A3B0BD; --ink-3:#7D8A97;
+    --line:#24313E; --line-2:#1C2833; --nav-bg:#070C11; --nav-hover:#111A23; --nav-line:#16212B;
+    --good:#4CC584; --good-bg:#12291D; --warn:#E5B243; --warn-bg:#2B2210; --bad:#F07368; --bad-bg:#2E1513; --info:#7DAEF0; --info-bg:#132237;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0A1016; --surface:#111921; --surface-2:#16202A; --ink:#E5EBF1; --ink-2:#A3B0BD; --ink-3:#7D8A97;
+  --line:#24313E; --line-2:#1C2833; --nav-bg:#070C11; --nav-hover:#111A23; --nav-line:#16212B;
+  --good:#4CC584; --good-bg:#12291D; --warn:#E5B243; --warn-bg:#2B2210; --bad:#F07368; --bad-bg:#2E1513; --info:#7DAEF0; --info-bg:#132237;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+}
+/* Rol aksanları: her görünüm kendi rengini taşır */
+body{--acc-l:#1F5FAD;--acc-d:#6EA4EA;--acc:var(--acc-l)}
+body[data-role="mavi"]{--acc-l:#1F5FAD;--acc-d:#6EA4EA}
+body[data-role="beyaz"]{--acc-l:#0B7570;--acc-d:#3FC3B8}
+body[data-role="dept"]{--acc-l:#A5531B;--acc-d:#E89A5E}
+body[data-role="mudur"]{--acc-l:#8C6A12;--acc-d:#D9B24A}
+body[data-role="admin"]{--acc-l:#A3243A;--acc-d:#EE7488}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--acc:var(--acc-d)}}
+:root[data-theme="dark"] body{--acc:var(--acc-d)}
+body{--acc-soft:color-mix(in srgb,var(--acc) 13%,var(--surface));--acc-line:color-mix(in srgb,var(--acc) 35%,var(--line))}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--f-disp);font-stretch:88%;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(22px,3vw,30px);font-weight:750;line-height:1.15}
+h2{font-size:18px;font-weight:700}
+h3{font-size:15px;font-weight:650}
+.mono{font-family:var(--f-mono);font-size:.92em}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-2)}
+.small{font-size:12.5px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- Kabuk ---------- */
+.app{display:grid;grid-template-columns:262px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100%}
+.top{grid-column:1/-1;position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(180px,300px) auto;align-items:center;gap:14px;padding:10px 18px;background:var(--surface);border-bottom:1px solid var(--line)}
+.menu-btn{display:none;width:38px;height:38px;border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r);cursor:pointer;align-items:center;justify-content:center}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
+.brand .mark{font-family:var(--f-disp);font-weight:800;font-stretch:72%;font-size:28px;letter-spacing:-.02em;line-height:1}
+.brand .mark i{font-style:normal;color:var(--acc)}
+.brand .ver{font-family:var(--f-mono);font-size:11px;padding:2px 6px;border:1px solid var(--line);border-radius:4px;color:var(--ink-2)}
+.roles{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.roles::-webkit-scrollbar{display:none}
+.role-tab{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:6px 12px;border:1px solid transparent;border-radius:var(--r);background:none;cursor:pointer;line-height:1.2;text-align:left}
+.role-tab small{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.role-tab span{font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:6px}
+.role-tab span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--dot)}
+.role-tab:hover{background:var(--surface-2)}
+.role-tab[aria-selected="true"]{background:var(--acc-soft);border-color:var(--acc-line)}
+.search{position:relative}
+.search input{width:100%;height:38px;padding:0 12px 0 34px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2)}
+.search svg{position:absolute;left:11px;top:11px;color:var(--ink-3)}
+.sres{position:absolute;top:44px;left:0;right:0;max-height:360px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);z-index:40;padding:4px}
+.sres a{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:4px;text-decoration:none}
+.sres a:hover,.sres a.hl{background:var(--acc-soft)}
+.sres .mono{color:var(--acc);min-width:62px}
+.who{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:13px;background:var(--acc);color:#fff;flex:none}
+.who .t{line-height:1.25}
+.who .t b{display:block;font-weight:600}
+.who .t span{font-size:12px;color:var(--ink-2)}
+
+.side{background:var(--nav-bg);color:var(--nav-ink);padding:14px 10px 40px;overflow-y:auto;position:sticky;top:59px;height:calc(100vh - 59px)}
+.side .grp{margin-top:14px}
+.side .gh{display:flex;justify-content:space-between;align-items:center;width:100%;padding:6px 10px;background:none;border:0;color:var(--nav-mute);font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-align:left}
+.side .gh em{font-style:normal;font-family:var(--f-mono);letter-spacing:0}
+.side a{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:5px;text-decoration:none;font-size:13.5px;color:var(--nav-ink)}
+.side a:hover{background:var(--nav-hover)}
+.side a.on{background:color-mix(in srgb,var(--acc-d) 22%,var(--nav-bg));color:#fff}
+.side a .c{font-family:var(--f-mono);font-size:10.5px;color:var(--nav-mute);min-width:52px}
+.side a.on .c{color:var(--acc-d)}
+.side .sep{height:1px;background:var(--nav-line);margin:12px 6px}
+.side .note{font-size:11.5px;color:var(--nav-mute);padding:10px;line-height:1.45}
+.main{min-width:0;padding-block:24px 60px;padding-inline:clamp(16px,3vw,36px);outline:none}
+.scrim{position:fixed;inset:0;background:rgba(6,10,14,.5);z-index:45}
+
+@media (max-width:1180px){
+  .top{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"m b s w" "r r r r"}
+  .menu-btn{grid-area:m}.brand{grid-area:b}.search{grid-area:s}.who{grid-area:w}.roles{grid-area:r}
+  .side{top:107px;height:calc(100vh - 107px)}
+}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:flex}
+  .side{position:fixed;left:0;top:0;bottom:0;height:100%;width:min(300px,86vw);z-index:50;transform:translateX(-102%);transition:transform .2s ease;padding-top:calc(14px + env(safe-area-inset-top,0px))}
+  .side.open{transform:none}
+}
+@media (max-width:640px){
+  .top{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"m b w" "s s s" "r r r";gap:10px;padding:10px 16px}
+  .who .t{display:none}
+}
+
+/* ---------- Ortak bileşenler ---------- */
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px}
+.eyebrow{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.eyebrow a{text-decoration:none;color:var(--acc)}
+.code{font-family:var(--f-mono);font-size:12px;padding:2px 7px;border-radius:4px;background:var(--acc-soft);color:var(--acc);letter-spacing:0;text-transform:none}
+.lede{color:var(--ink-2);max-width:68ch;margin:6px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+.card>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card>header p{margin:0;font-size:12.5px;color:var(--ink-2)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.split{display:grid;gap:16px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media (max-width:1100px){.split{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:16px;align-content:start}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin-bottom:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:2px}
+.tile .l{font-size:12px;color:var(--ink-2)}
+.tile .v{font-family:var(--f-disp);font-stretch:85%;font-weight:700;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}
+.tile .d{font-size:12px}
+.up{color:var(--good)}.dn{color:var(--bad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:500;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--acc-line);background:var(--acc-soft)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.p:hover{filter:brightness(1.08)}
+.btn.sm{height:30px;padding:0 10px;font-size:12.5px}
+.btn.bad{color:var(--bad)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;white-space:nowrap;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line-2)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.good{background:var(--good-bg);color:var(--good);border-color:transparent}
+.pill.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.pill.bad{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.pill.info{background:var(--info-bg);color:var(--info);border-color:transparent}
+.pill.acc{background:var(--acc-soft);color:var(--acc);border-color:transparent}
+.pill.plain::before{display:none}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+.tabs button{flex:none;padding:10px 14px;border:0;background:none;cursor:pointer;color:var(--ink-2);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:600;font-size:12px;color:var(--ink-2);padding:10px 12px;background:var(--surface-2);border-bottom:1px solid var(--line);white-space:nowrap}
+th button{all:unset;cursor:pointer}
+th button:focus-visible{outline:2px solid var(--acc)}
+td{padding:10px 12px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover td{background:var(--acc-soft)}
+td.r,th.r{text-align:right}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.fbar input,.fbar select,.field input,.field select,.field textarea{height:36px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.fbar input{flex:1 1 220px;min-width:0}
+.field{display:grid;gap:5px}
+.field label{font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.field textarea{height:auto;padding:8px 10px;min-height:70px;resize:vertical}
+.bar{height:8px;border-radius:4px;background:var(--line-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.bar.good i{background:var(--good)}.bar.warn i{background:var(--warn)}.bar.bad i{background:var(--bad)}
+.list{display:grid}
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+.li:last-child{border-bottom:0}
+.li .grow{flex:1;min-width:0}
+.li .grow b{font-weight:600;display:block}
+.li .grow span{font-size:12.5px;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--surface);text-decoration:none;font-size:12.5px;cursor:pointer}
+.chip:hover{border-color:var(--acc-line);background:var(--acc-soft)}
+.chip .mono{color:var(--acc);font-size:11px}
+.chip.off{opacity:.5}
+.chip.lock{color:var(--ink-3)}
+.sw{position:relative;width:38px;height:22px;flex:none;border-radius:11px;border:0;background:var(--line);cursor:pointer}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw[aria-checked="true"]{background:var(--acc)}
+.sw[aria-checked="true"]::after{transform:translateX(16px)}
+.empty{padding:30px;text-align:center;color:var(--ink-2)}
+.formula{font-family:var(--f-mono);font-size:12.5px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:6px;padding:12px 14px;line-height:1.75;overflow-x:auto}
+.formula b{color:var(--acc);font-weight:600}
+.note{font-size:12.5px;color:var(--ink-2);border-left:3px solid var(--acc-line);padding:4px 0 4px 12px;margin:12px 0 0}
+svg text{fill:var(--ink-2);font-family:var(--f-body)}
+.ax{stroke:var(--line);stroke-width:1}
+.bfill{fill:var(--acc)}
+.bfill2{fill:var(--line)}
+.tline{stroke:var(--ink-2);stroke-dasharray:4 4;fill:none}
+.spark{display:block}
+.spark path{fill:none;stroke:var(--acc);stroke-width:1.6}
+.spark circle{fill:var(--acc)}
+.spark .area{fill:var(--acc-soft);stroke:none}
+
+/* ---------- Drawer / modal / toast ---------- */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:var(--surface);z-index:60;box-shadow:-8px 0 30px rgba(0,0,0,.18);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.drawer .dh{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.drawer .db{padding:18px 20px;overflow-y:auto;flex:1;display:grid;gap:18px;align-content:start}
+.drawer .df{padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.x{width:34px;height:34px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);cursor:pointer;flex:none}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.kv div span{display:block;font-size:12px;color:var(--ink-2)}
+.kv div b{font-weight:500}
+.steps{display:flex;gap:4px}
+.steps div{flex:1;font-size:11.5px;color:var(--ink-3);padding-top:8px;border-top:3px solid var(--line)}
+.steps div.done{border-color:var(--acc);color:var(--ink-2)}
+.steps div.cur{border-color:var(--acc);color:var(--ink);font-weight:600}
+.steps div.rej{border-color:var(--bad);color:var(--bad);font-weight:600}
+.log{display:grid;gap:10px;font-size:13px}
+.log div{display:grid;grid-template-columns:72px 1fr;gap:10px}
+.log time{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);padding-top:2px}
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(6,10,14,.5)}
+.modal form{width:min(480px,100%);background:var(--surface);border-radius:10px;padding:22px;display:grid;gap:14px;box-shadow:var(--shadow);max-height:90vh;overflow:auto}
+.err{color:var(--bad);font-size:12.5px}
+.toasts{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:grid;gap:8px;z-index:80;width:min(420px,calc(100vw - 32px))}
+.toast{background:var(--ink);color:var(--surface);padding:11px 16px;border-radius:7px;font-size:13.5px;box-shadow:var(--shadow);animation:tin .2s ease}
+@keyframes tin{from{transform:translateY(8px);opacity:0}}
+
+/* ---------- Mavi yaka: atölye terminali ---------- */
+.kiosk{font-size:15px}
+.shift{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:14px 18px;border-radius:8px;background:var(--acc);color:#fff;margin-bottom:16px}
+.shift b{font-family:var(--f-disp);font-stretch:80%;font-size:22px;font-weight:750}
+.shift span{opacity:.85;font-size:13px}
+.shift .clock{margin-left:auto;font-family:var(--f-mono);font-size:20px}
+.gauge{display:grid;justify-items:center;gap:6px}
+.gauge svg{width:min(240px,100%)}
+.gauge .trk{stroke:var(--line-2);fill:none;stroke-width:14;stroke-linecap:round}
+.gauge .val{stroke:var(--acc);fill:none;stroke-width:14;stroke-linecap:round}
+.gauge .big{font-family:var(--f-disp);font-stretch:80%;font-weight:800;font-size:28px;fill:var(--ink)}
+.kqp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.kqp div{text-align:center;padding:10px 4px;border-radius:6px;background:var(--surface-2)}
+.kqp b{display:block;font-family:var(--f-disp);font-stretch:85%;font-size:21px;font-variant-numeric:tabular-nums}
+.kqp span{font-size:11.5px;color:var(--ink-2)}
+.wo{border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:10px}
+.wo.run{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.wo .top2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.wo .cnt{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.wo .cnt b{color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+.bigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.big-btn{min-height:52px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);font-weight:600;font-size:15px;cursor:pointer}
+.big-btn.g{background:var(--good-bg);color:var(--good);border-color:transparent}
+.big-btn.r{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.big-btn:active{transform:scale(.98)}
+.hazard{border-radius:8px;padding:3px;background:repeating-linear-gradient(-45deg,#E2A400 0 12px,#1A1A1A 12px 24px)}
+.hazard>div{background:var(--surface);border-radius:6px;padding:14px}
+.stopbtn{width:100%;min-height:60px;border:0;border-radius:6px;background:var(--bad);color:#fff;font-weight:700;font-size:17px;cursor:pointer;font-family:var(--f-disp);font-stretch:90%;letter-spacing:.02em}
+.reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.qtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.qt{display:grid;gap:4px;padding:16px;border-radius:8px;background:var(--surface);border:1px solid var(--line);text-decoration:none;min-height:104px}
+.qt:hover{border-color:var(--acc)}
+.qt small{font-size:12px;color:var(--ink-2)}
+.qt b{font-family:var(--f-disp);font-stretch:85%;font-size:20px;font-weight:700}
+.qt span{font-size:12.5px;color:var(--acc);margin-top:auto}
+
+/* ---------- Beyaz yaka ---------- */
+.task{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line-2)}
+.task:last-child{border-bottom:0}
+.task input{width:18px;height:18px;margin-top:2px;accent-color:var(--acc);flex:none}
+.task label{flex:1;cursor:pointer}
+.task.done label b{text-decoration:line-through;color:var(--ink-3)}
+.task b{font-weight:500;display:block}
+.task span{font-size:12px;color:var(--ink-2)}
+.score-ring{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.score-ring .n{font-family:var(--f-disp);font-stretch:80%;font-weight:800;font-size:54px;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.wrow{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;font-size:13px;margin-top:8px}
+
+/* ---------- Üst yönetim ---------- */
+.exec{background:#121A22;color:#E9EEF2;border-radius:10px;padding:22px;margin-bottom:16px;display:grid;gap:18px}
+.exec .eyebrow{color:#9FB0BF}
+.exec h1{color:#fff}
+.exec .kpis{margin:0;grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:1300px){.exec .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.exec .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.exec .tile{background:#18222C;border-color:#26323E}
+.exec .tile .l{color:#9FB0BF}
+.exec .tile .v{color:#fff}
+.exec .up{color:#5FD496}.exec .dn{color:#F38A80}
+.exec .accent{color:var(--acc-d)}
+.hrow{display:grid;grid-template-columns:minmax(90px,150px) 1fr 58px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.hrow a{text-decoration:none}
+.hrow a:hover{color:var(--acc)}
+
+/* ---------- Admin ---------- */
+.matrix td,.matrix th{text-align:center;padding:6px}
+.matrix th:first-child,.matrix td:first-child{text-align:left;position:sticky;left:0;background:var(--surface);z-index:1}
+.matrix th:first-child{background:var(--surface-2)}
+.pc{width:100%;min-width:58px;height:30px;border-radius:4px;border:1px solid var(--line);cursor:pointer;font-family:var(--f-mono);font-size:11px;background:var(--surface)}
+.pc.write{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pc.read{background:var(--acc-soft);color:var(--acc);border-color:var(--acc-line)}
+.pc.none{color:var(--ink-3)}
+.health{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.hcell{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--line-2);border-radius:6px;font-size:13px}
+
+/* ---------- Departman ---------- */
+.dtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px}
+.dtabs button{flex:none;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:500;font-size:13px}
+.dtabs button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.dcards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.dcard{display:grid;gap:10px;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none}
+.dcard:hover{border-color:var(--acc)}
+.dcard .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dcard .sc{font-family:var(--f-disp);font-stretch:80%;font-size:30px;font-weight:750;font-variant-numeric:tabular-nums}
+
+/* ---------- Modül haritası ---------- */
+.mapsys{display:grid;gap:10px;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.mapsys header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.lockbox{max-width:560px;margin:40px auto;text-align:center;display:grid;gap:12px;justify-items:center}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="side"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
+    <a class="brand" href="#home" aria-label="EvG test v0.1 ana sayfa"><span class="mark">Ev<i>G</i></span><span class="ver">test v0.1</span></a>
+    <nav class="roles" id="roles" role="tablist" aria-label="Görünüm seçimi"></nav>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+      <input id="q" type="search" placeholder="Modül ara: FI-GL, DÖF, bordro…" aria-label="Modül ara" autocomplete="off">
+      <div class="sres" id="sres" hidden role="listbox"></div>
+    </div>
+    <div class="who" id="who"></div>
+  </header>
+  <aside class="side" id="side" aria-label="Modül menüsü"></aside>
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drTitle"></aside>
+<div class="modal" id="modal" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   EvG test v0.1 — tamamen istemci tarafı demo. Bütün veriler örnektir
+   ve sabit tohumlu üreteçle oluşturulur; sayfa her açılışta aynı görünür.
+   ===================================================================== */
+
+const TODAY = new Date(2026, 11, 7);
+
+/* ---------- Yardımcılar ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let a=typeof seed==="string"?hashStr(seed):seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pick = (r, arr) => arr[Math.floor(r()*arr.length)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const nf = (v, d=0) => Number(v).toLocaleString("tr-TR", {minimumFractionDigits:d, maximumFractionDigits:d});
+const pct = (x, d=1) => "%" + nf(x*100, d);
+const tl = v => v >= 1e6 ? nf(v/1e6, 1) + " mn ₺" : nf(v) + " ₺";
+const fdate = d => d.toLocaleDateString("tr-TR", {day:"2-digit", month:"short"});
+const initials = n => n.split(" ").map(p => p[0]).slice(0,2).join("");
+const avg = a => a.length ? a.reduce((s,x)=>s+x,0)/a.length : 0;
+function band(s){ // s: 0–1
+  if (s >= .85) return {t:"Çok iyi", c:"good"};
+  if (s >= .72) return {t:"Hedefte", c:"info"};
+  if (s >= .62) return {t:"İzlenmeli", c:"warn"};
+  return {t:"Gelişim planı", c:"bad"};
+}
+function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e) { return null; } }
+
+/* ---------- Sistem & modül kataloğu ----------
+   Satır biçimi: KOD|Ad|Açıklama|alt işlev;…|örnek kayıt;…|self
+   "self" işaretli modüller çalışan self-servis ekranlarında da görünür. */
+const SYS = [
+ {id:"fi", name:"Finans & Muhasebe", ref:"SAP FI/CO", unit:"tl", depts:["finans"], mods:`
+FI-GL|Genel Muhasebe|Hesap planı, yevmiye, büyük defter, mizan ve dönem kapanışı|Hesap planı;Yevmiye fişleri;Mizan;Dönem kapanışı;Kur değerleme|Kira gideri tahakkuku;Kur farkı değerlemesi;Amortisman kaydı;Maaş tahakkuku;Banka masraf kaydı
+FI-AP|Borç Hesapları|Satıcı faturaları, ödeme önerisi ve vade takibi|Satıcı cari;Fatura kaydı;Ödeme önerisi;Vade analizi;Avans takibi|Rulo sac faturası;Nakliye faturası;Çelik sac faturası;Bakım hizmeti faturası;Döküm hammadde faturası
+FI-AR|Alacak Hesapları|Müşteri cari, tahsilat, çek-senet ve yaşlandırma|Müşteri cari;Tahsilat;Çek / senet;İhtar;Yaşlandırma|OEM satış faturası;Servis faturası;Yedek parça faturası;Kısmi tahsilat;Çek tahsilatı
+FI-AA|Duran Varlık|Demirbaş kartı, amortisman, yeniden değerleme ve aktiften çıkış|Varlık kartı;Amortisman;Yeniden değerleme;Transfer;Aktiften çıkış|CNC tezgâh aktifleştirme;Forklift amortismanı;Robot hücresi değerlemesi;Bilgisayar alımı
+FI-TR|Nakit & Banka|Banka entegrasyonu, ödeme emri, nakit akışı ve döviz pozisyonu|Banka entegrasyonu;Ödeme emri;Nakit akış tahmini;Kredi takibi;Döviz pozisyonu|Haftalık ödeme listesi;EUR tahsilat;Kredi taksiti;Teminat mektubu
+FI-TX|Vergi & Beyanname|KDV, muhtasar, Ba-Bs formları ve vergi takvimi|KDV;Muhtasar ve prim hizmet;Ba-Bs;Stopaj;Vergi takvimi|Kasım KDV beyannamesi;Muhtasar beyanname;Ba formu;Geçici vergi
+FI-ED|e-Dönüşüm|GİB entegrasyonu: e-Fatura, e-Arşiv, e-İrsaliye ve e-Defter|e-Fatura;e-Arşiv;e-İrsaliye;e-Defter;e-Mutabakat|e-Fatura gönderimi;e-İrsaliye;e-Defter beratı;Reddedilen e-fatura
+CO-CCA|Masraf Yeri Muhasebesi|Masraf yeri planı, dağıtım döngüleri ve sapma analizi|Masraf yeri hiyerarşisi;Planlama;Dağıtım döngüsü;Sapma analizi|Genel gider dağıtımı;Bakım masraf yeri planı;Enerji gideri dağıtımı
+CO-PC|Ürün Maliyetlendirme|Standart ve fiili maliyet, yarı mamul (WIP) ve sapmalar|Standart maliyet;Maliyet tahmini;Fiili maliyet;WIP;Sapma|Fren diski maliyet tahmini;Döküm maliyet güncellemesi;Ay sonu WIP hesabı
+CO-PA|Kârlılık Analizi|Ürün, müşteri ve bölge bazında kontribüsyon marjı|Kontribüsyon marjı;Segment raporu;Plan / gerçekleşen|Bölge kârlılığı Q4;Müşteri bazlı marj;Ürün grubu kârlılığı
+FI-BP|Bütçe & Planlama|Yıllık bütçe, revizyonlar ve kayan tahmin|Bütçe versiyonları;Departman bütçesi;Kayan tahmin;Senaryo analizi|2027 bütçe taslağı;Q1 revizyonu;Yatırım bütçesi
+FI-GR|Konsolidasyon|Grup şirketleri, eliminasyon ve UFRS raporlama|Şirketler arası mutabakat;Eliminasyon;Konsolide bilanço;UFRS|Kasım konsolidasyonu;Şirketler arası mutabakat;UFRS raporu`},
+ {id:"sd", name:"Satış & Dağıtım", ref:"SAP SD", unit:"tl", depts:["satis"], mods:`
+SD-MD|Müşteri & Fiyat Ana Verisi|Müşteri kartları, fiyat listeleri ve iskonto koşulları|Müşteri kartı;Fiyat listesi;İskonto koşulları;Kredi limiti|Yeni müşteri kartı;2027 fiyat listesi;Bayi iskonto güncellemesi
+SD-QT|Teklif Yönetimi|Teklif hazırlama, revizyon ve onay|Teklif şablonu;Revizyon;Onay akışı;Geçerlilik takibi|OEM yıllık fiyat teklifi;Kaliper montaj teklifi;Revize teklif;Yedek parça teklifi
+SD-SO|Satış Siparişi|Sipariş girişi, ATP kontrolü ve termin onayı|Sipariş girişi;ATP kontrolü;Termin onayı;Sipariş değişikliği|OEM haftalık çağrı siparişi;Bayi yedek parça siparişi;Yedek parça siparişi;Çerçeve sipariş çağrısı
+SD-PR|Fiyatlandırma & Kampanya|Koşul tekniği, kampanyalar ve hacim iskontosu|Koşul tipleri;Kampanya;Hacim iskontosu;Prim anlaşması|Yıl sonu kampanyası;Hacim iskontosu;Bayi prim anlaşması
+SD-SH|Sevkiyat|Sevk planı, toplama, paketleme ve irsaliye|Sevk planı;Toplama;Paketleme;İrsaliye|Ankara sevkiyatı;İhracat konteyneri;Parsiyel sevkiyat
+SD-BL|Faturalama|Toplu faturalama, proforma ve iade faturası|Toplu faturalama;Proforma;İade faturası;Fatura iptali|Satış faturası;Proforma fatura;İade faturası
+SD-CM|Kredi Yönetimi|Müşteri risk limiti, kredi kontrolü ve bloke siparişler|Risk limiti;Kredi kontrolü;Bloke sipariş;Teminat|Limit aşımı blokesi;Limit artış talebi;Teminat yenileme
+SD-RT|İade Yönetimi (RMA)|Müşteri iadeleri, teknik değerlendirme ve kredi notu|RMA kaydı;İade kabul;Teknik değerlendirme;Kredi notu|Hasarlı ürün iadesi;Yanlış sevk iadesi;Garanti iadesi
+SD-EX|İhracat Satış|İhracat dosyası, akreditif, teslim şekli ve GTİP|İhracat dosyası;Akreditif;Incoterms;GTİP|Irak ihracat dosyası;Akreditif açılışı;Almanya sevkiyatı`},
+ {id:"mm", name:"Satınalma & Malzeme", ref:"SAP MM", unit:"tl", depts:["satinalma"], mods:`
+MM-MD|Malzeme Ana Verisi|Malzeme kartları, ölçü birimleri, değerleme ve sınıflandırma|Malzeme kartı;Ölçü birimleri;Değerleme sınıfı;Sınıflandırma|Yeni malzeme kartı;Birim dönüşüm güncellemesi;Mükerrer kart temizliği
+MM-PR|Satınalma Talebi|Departman talepleri, bütçe kontrolü ve onay akışı|Talep girişi;Bütçe kontrolü;Onay akışı;Talep birleştirme|Rulo sac talebi;Kaynak teli talebi;Ofis sarf talebi;Yedek rulman talebi
+MM-RQ|Teklif Toplama (RFQ)|Tedarikçilerden teklif isteme ve karşılaştırma|RFQ gönderimi;Teklif karşılaştırma;Pazarlık notları;Kazanan seçimi|Rulo sac RFQ;Döküm hammadde RFQ;Nakliye RFQ
+MM-PO|Satınalma Siparişi|Sipariş oluşturma, onay stratejisi ve teyit takibi|Sipariş oluşturma;Onay stratejisi;Sipariş teyidi;Termin takibi|Kauçuk körük siparişi;Balata siparişi;Cıvata seti siparişi
+MM-GR|Mal Kabul|Teslim alma, giriş kontrol ve stoğa alma|Teslim alma;Giriş kontrol;Stoğa alma;Eksik/fazla teslim|Sac rulosu girişi;Kaliper gövde girişi;Döküm parça kabulü
+MM-IV|Fatura Doğrulama|Sipariş, mal kabul ve faturanın üçlü eşleştirmesi|Üçlü eşleştirme;Fiyat farkı;Miktar farkı;Blokaj çözümü|Fiyat farkı blokajı;Eşleşen fatura;Miktar farkı
+MM-CT|Çerçeve Sözleşme|Uzun dönem fiyat ve miktar anlaşmaları|Miktar sözleşmesi;Değer sözleşmesi;Çağrı siparişi;Sözleşme yenileme|2027 sac çerçeve anlaşması;Nakliye sözleşmesi;Ambalaj tedarik sözleşmesi
+MM-SE|Tedarikçi Değerlendirme|Fiyat, kalite, teslimat ve servis puanlaması|Puan kartı;Teslimat performansı;Kalite puanı;Onaylı tedarikçi listesi|Q4 tedarikçi puanlaması;Yeni tedarikçi onayı;Tedarikçi denetimi
+MM-IM|Stok Yönetimi|Stok hareketleri, sayım, rezervasyon ve transfer|Stok hareketleri;Sayım;Rezervasyon;Depolar arası transfer|Yıl sonu sayımı;Hat besleme transferi;Rezervasyon
+MM-SR|Tedarikçi Portalı (SRM)|Tedarikçi self-servis: sipariş teyidi, sevk ihbarı, fatura|Sipariş teyidi;Sevk ihbarı;Fatura yükleme;Sertifika yükleme|ASN bildirimi;Sertifika güncellemesi;Teyit bekleyen sipariş`},
+ {id:"pp", name:"Üretim Planlama & MES", ref:"SAP PP · MES", unit:"adet", depts:["uretim","planlama"], mods:`
+PP-BOM|Ürün Ağacı (BOM)|Çok seviyeli ürün ağaçları, alternatifler ve revizyonlar|Çok seviyeli BOM;Alternatif BOM;Revizyon;Toplu değişiklik|Kaliper montaj BOM revizyonu;Fren diski BOM güncellemesi;Alternatif malzeme
+PP-RT|Rota & İş Merkezleri|Operasyon sırası, standart süreler ve iş merkezi kapasiteleri|Rota;Standart süre;İş merkezi;Kapasite tanımı|Montaj hattı rotası güncellemesi;Yeni iş merkezi;Standart süre revizyonu
+PP-MRP|Malzeme İhtiyaç Planlama|Net ihtiyaç hesabı, planlı siparişler ve istisna mesajları|MRP çalıştırma;Planlı sipariş;İstisna mesajları;Emniyet stoğu|Haftalık MRP koşusu;Planlı sipariş dönüşümü;Kritik eksik listesi
+PP-CAP|Kapasite Planlama|İş merkezi yükü, darboğaz ve kapasite dengeleme|Yük analizi;Darboğaz;Dengeleme;Vardiya planı|Montaj hattı darboğazı;Fazla mesai planı;Kapasite dengeleme
+PP-APS|İleri Planlama & Çizelgeleme|Sonlu kapasite çizelgeleme, Gantt ve senaryolar|Sonlu çizelgeleme;Gantt;Senaryo;Sıralama kuralları|Haftalık çizelge;Acil sipariş araya alma;Senaryo karşılaştırması
+PP-PO|İş Emirleri|Üretim siparişi açma, malzeme çıkışı ve onay|İş emri açma;Malzeme çıkışı;Operasyon onayı;Kapanış|Kaliper montaj iş emri;Disk işleme iş emri;Boya hattı iş emri
+PP-SFC|Atölye Kontrol (MES)|Operatör terminali: iş başlat/bitir, adet, fire ve duruş girişi|Operatör terminali;Adet girişi;Fire girişi;Duruş girişi;Vardiya devri|İstasyon 7 montaj;Tork kontrol operasyonu;Sızdırmazlık testi;Vardiya devri|self
+PP-OEE|OEE & Makine İzleme|IoT/SCADA ile makine durumu, OEE ve canlı hat panosu|Canlı hat panosu;Makine durumu;OEE;Alarm|Montaj hattı-1 OEE düşüşü;Kaynak robotu-02 alarmı;Pres hattı hız kaybı
+PP-DT|Duruş & Fire Takibi|Duruş nedenleri, fire kodları ve Pareto analizi|Duruş kodları;Fire kodları;Pareto;Kök neden|Malzeme bekleme duruşu;Kaynak firesi;Ayar duruşu
+PP-SUB|Fason Üretim|Fasona malzeme gönderimi, takip ve geri kabul|Fason sipariş;Malzeme gönderimi;Fason takip;Geri kabul|Galvaniz fasonu;Boya fasonu;Lazer kesim fasonu
+PP-PS|Proje Bazlı Üretim|Siparişe özel proje, WBS ve proje stoğu|Proje yapısı;WBS;Proje stoğu;Kilometre taşları|Yeni OEM parça devreye alma;Montaj hattı-3 kurulumu;Kalıp yatırım projesi
+PP-LB|Hat Dengeleme & Takt|Takt süresi, istasyon yükleri ve hat dengeleme (Yamazumi)|Takt hesabı;İstasyon yükü;Yamazumi;Hat dengeleme|Model değişimi sonrası dengeleme;Takt revizyonu;İstasyon 7 aşırı yük
+PP-AND|Andon & Hat Panosu|İstasyondan anlık çağrı, canlı hat panosu ve eskalasyon|Andon çağrısı;Hat panosu;Eskalasyon;Yanıt süresi|İst.7 kalite çağrısı;Malzeme çağrısı;Hat duruşu eskalasyonu
+PP-KB|Kanban & Hat Besleme|e-Kanban, süpermarket ve milk-run ile hat besleme|e-Kanban;Süpermarket;Milk-run;Hat kenarı stok|Kanban kartı çağrısı;Milk-run turu;Hat kenarı eksik
+PP-JIS|JIT / JIS Sıralı Teslimat|OEM EDI çağrılarına göre sıralı üretim ve sevk|OEM çağrısı (EDI);Sıra planı;Sıralı sevk;Gecikme takibi|OEM JIS çağrısı;Sıra değişikliği;Acil çağrı
+PP-MC|Model Değişimi (SMED)|Model geçişleri, setup süresi ve ilk parça onayı|Geçiş planı;Setup süresi;SMED analizi;İlk parça onayı|KLP-220 → KLP-240 geçişi;Setup süresi analizi;İlk parça onayı
+PP-TR|İzlenebilirlik (Seri No)|Parça bazında seri no, lot ve süreç verisi geçmişi|Seri no;Lot geçmişi;Süreç verisi;Geri çağırma analizi|Seri no sorgusu;Lot geri çağırma analizi;Tork verisi geçmişi
+PP-VC|Varyant Konfigüratörü|Karakteristik bazlı ürün yapılandırma ve kurallar|Karakteristikler;Kurallar;Fiyat varyantları;Konfigürasyon BOM|Araç modeli varyantı;Sol/sağ el kuralı;Renk varyantı`},
+ {id:"scm", name:"Tedarik Zinciri (SCM)", ref:"SAP IBP · EWM · TM", unit:"adet", depts:["depo","planlama"], mods:`
+SCM-DP|Talep Planlama|İstatistiksel tahmin, mevsimsellik ve tahmin doğruluğu|İstatistiksel tahmin;Mevsimsellik;Tahmin doğruluğu;Talep algılama|2027 Q1 talep tahmini;Bayi talep güncellemesi;Tahmin sapması
+SCM-SOP|S&OP|Satış ve operasyon planlarının aylık uzlaştırılması|Talep incelemesi;Arz incelemesi;Finansal uzlaştırma;Yönetim toplantısı|Aralık S&OP döngüsü;Kapasite-talep uzlaştırma;Yönetici S&OP
+SCM-SP|Tedarik Planlama|Ağ genelinde tedarik ve dağıtım planı|Tedarik planı;Dağıtım planı;Kısıt yönetimi;Tedarikçi kapasitesi|Döküm tedarik planı;Bölge depo dağıtımı;Kısıt analizi
+SCM-IO|Envanter Optimizasyonu|Emniyet stoğu, ABC/XYZ ve stok devir hızı|Emniyet stoğu;ABC/XYZ;Stok devir;Atıl stok|Emniyet stoğu revizyonu;Atıl stok listesi;ABC sınıflandırma
+SCM-WMS|Depo Yönetimi (WMS)|Adresli depo, yerleştirme, toplama, dalga planlama ve sayım|Adres yönetimi;Yerleştirme;Toplama;Dalga planlama;Döngüsel sayım|Raf yerleştirme;Toplama dalgası;Döngüsel sayım
+SCM-TM|Taşıma Yönetimi|Yük planlama, navlun, rota ve teslimat takibi|Yük planlama;Navlun yönetimi;Rota;Teslimat takibi|İzmir sevkiyat planı;Navlun teklifi;Parsiyel yük
+SCM-GTS|Gümrük & Dış Ticaret|Gümrük beyanı, GTİP, menşe ve dahilde işleme|Gümrük beyanı;GTİP;Menşe;DİİB|İthalat beyannamesi;Menşe şahadetnamesi;DİİB kapatma
+SCM-ATP|Sipariş Karşılama (ATP)|Uygunluk kontrolü, tahsis ve teslim tarihi taahhüdü|ATP kontrolü;Tahsis;CTP;Geri sipariş|Termin taahhüdü;Tahsis önceliği;Geri sipariş listesi
+SCM-RL|Tersine Lojistik|İade, ambalaj geri toplama ve hurda|İade lojistiği;Ambalaj iadesi;Geri dönüşüm;Hurda|Palet iadesi;Talaş hurda satışı;Ambalaj toplama
+SCM-CT|Kontrol Kulesi|Uçtan uca görünürlük, gecikme uyarıları ve risk haritası|Uçtan uca görünürlük;Gecikme uyarısı;Risk haritası;Olay yönetimi|Gecikmeli konteyner;Tedarikçi riski;Liman yoğunluğu
+SCM-BC|Barkod & RFID|El terminali, etiket basımı, RFID ve seri/lot izleme|Etiket tasarımı;El terminali;RFID kapı;Seri/lot izleme|Etiket basımı;Lot izleme;RFID okuma hatası
+SCM-SC|Tedarikçi İşbirliği|Tahmin paylaşımı, VMI ve konsinye stok|Tahmin paylaşımı;VMI;Konsinye;Kapasite teyidi|VMI yenileme;Konsinye çekiş;Tahmin paylaşımı`},
+ {id:"qm", name:"Kalite Yönetimi (QMS)", ref:"SAP QM · ISO 9001", unit:"prio", depts:["kalite"], mods:`
+QM-DOC|Doküman Kontrol|Prosedür, talimat ve formların sürüm ve onay yönetimi|Sürüm yönetimi;Onay akışı;Dağıtım;Okundu teyidi|Kaynak talimatı rev.04;Kalibrasyon prosedürü;Muayene formu
+QM-INS|Muayene Planlama|Giriş, proses ve final muayene planları ile sonuç kaydı|Giriş muayene;Proses muayene;Final muayene;Numune planı|Sac giriş muayenesi;Tork ölçümü;Hat sonu (EOL) testi
+QM-NCR|Uygunsuzluk (NCR)|Uygun olmayan ürün kaydı, karantina ve karar|NCR kaydı;Karantina;Karar (MRB);Kalitesizlik maliyeti|Kaynak gözenekliliği;Ölçü dışı disk;Boya kalınlığı sapması
+QM-CAPA|DÖF / CAPA|Düzeltici ve önleyici faaliyetler, etkinlik doğrulama|DÖF açma;Kök neden;Aksiyon planı;Etkinlik doğrulama|Tekrarlayan kaynak hatası DÖF;Etiket hatası DÖF;Tedarikçi DÖF
+QM-8D|8D Problem Çözme|Müşteri odaklı sekiz disiplinli problem çözme|D1–D8 adımları;Ekip;Geçici önlem;Kalıcı çözüm|OEM sahada fren sesi 8D;Müşteri hattı duruşu 8D
+QM-AUD|İç & Dış Denetim|Denetim programı, bulgular ve takip|Denetim programı;Kontrol listesi;Bulgular;Takip|ISO 9001 iç denetim;Müşteri denetimi;Tedarikçi denetimi
+QM-CAL|Kalibrasyon|Ölçüm cihazları, kalibrasyon takvimi, sertifika ve MSA|Cihaz envanteri;Kalibrasyon takvimi;Sertifika;MSA|Kumpas kalibrasyonu;Tork anahtarı kalibrasyonu;Gage R&R çalışması
+QM-SQ|Tedarikçi Kalitesi (SCAR)|Tedarikçi uygunsuzlukları ve düzeltici faaliyet talebi|SCAR;Tedarikçi ppm;Giriş red;Tedarikçi gelişimi|Sac kalınlık SCAR;Döküm gözenek SCAR
+QM-CC|Müşteri Şikâyetleri|Şikâyet kaydı, analiz ve müşteriye yanıt|Şikâyet kaydı;Analiz;Yanıt;Maliyet|Fren sesi şikâyeti;Etiket hatası şikâyeti;Teslimat hasarı
+QM-CHG|Değişiklik Kontrolü|Proses ve ürün değişikliklerinin onay ve doğrulaması|Değişiklik talebi;Risk değerlendirme;Onay;Doğrulama|Vernik tedarikçi değişikliği;Proses parametre değişikliği
+QM-FMEA|Risk & FMEA|Tasarım ve proses FMEA, RPN ve aksiyonlar|DFMEA;PFMEA;RPN / AP;Aksiyon takibi|Montaj PFMEA;Kaliper DFMEA;Kaynak PFMEA revizyonu
+QM-SPC|İstatistiksel Proses Kontrol|Kontrol kartları, Cp/Cpk ve alarm kuralları|X̄-R kartı;Cp/Cpk;Western Electric kuralları;Ölçüm girişi|Disk kalınlığı Cpk;Tork değeri kontrol kartı;Kural ihlali
+QM-APQP|APQP / PPAP|Yeni ürün kalite planlama ve parça onay süreci|APQP fazları;Kontrol planı;PPAP dosyası;Numune onayı|Yeni OEM parça APQP;PPAP seviye 3;Kontrol planı
+QM-COC|Sertifika & Run@Rate|Hat sonu test raporu, kalite sertifikası ve OEM kapasite onayı|Test raporu;Kalite sertifikası;Run@Rate;Müşteri tanığı|OEM Run@Rate denemesi;Hat sonu test raporu;CoC sertifikası
+QM-PY|Poka-Yoke & Hata Önleme|Hata önleme düzenekleri, günlük doğrulama ve bypass kaydı|Poka-yoke listesi;Günlük doğrulama;Bypass kaydı;Etkinlik|İst.7 sensör doğrulaması;Bypass kaydı;Yeni poka-yoke
+QM-LPA|Katmanlı Süreç Denetimi (LPA)|Vardiya amiri ve yöneticilerin hat üzerindeki kısa denetimleri|LPA planı;Soru seti;Bulgu;Takip|Vardiya LPA;Müdür LPA turu
+QM-MR|Yönetimin Gözden Geçirmesi|Kalite hedefleri, performans ve YGG kararları|Kalite hedefleri;YGG gündemi;Kararlar;Takip|2026 YGG;Kalite hedef revizyonu`},
+ {id:"pm", name:"Bakım & Varlık (EAM)", ref:"SAP PM", unit:"prio", depts:["bakim"], mods:`
+PM-EQ|Ekipman & Varlık Kartı|Ekipman hiyerarşisi, teknik bilgi, doküman ve sayaçlar|Fonksiyonel lokasyon;Ekipman kartı;Teknik doküman;Sayaçlar|Montaj hattı-1 kartı;Kaynak robotu-02 kartı;Kompresör kartı
+PM-PV|Planlı Bakım|Periyodik, sayaç bazlı ve mevsimsel bakım planları|Bakım planı;Sayaç bazlı;Kontrol listesi;Bakım takvimi|CNC aylık bakım;Kompresör 2000 saat bakımı;Vinç periyodik kontrolü
+PM-NT|Arıza Bildirimi|Operatörden anlık arıza ve anormallik bildirimi|Arıza bildir;Fotoğraf ekle;Öncelik;Bildirim takibi|CNC-04 eksen alarmı;Pres yağ kaçağı;Konveyör sesi|self
+PM-WO|Bakım İş Emirleri|Bakım iş emri, işçilik, malzeme ve kapanış raporu|İş emri;İşçilik;Malzeme;Kapanış raporu|Rulman değişimi;Hidrolik hortum değişimi;Pano termal kontrol
+PM-SP|Yedek Parça|Kritik yedek parça stoğu ve min/maks seviyeleri|Kritik parça listesi;Min/maks;Parça talebi;Tamir edilebilir parçalar|Servo motor yedeği;Rulman stoğu;Kontaktör talebi
+PM-PdM|Kestirimci Bakım|Titreşim, sıcaklık ve akım verisi ile arıza öngörüsü|Titreşim analizi;Termal kamera;Akım analizi;Arıza olasılığı|Fan titreşim artışı;Motor sıcaklık eğilimi;Rulman ömrü uyarısı
+PM-KPI|MTBF / MTTR Analizi|Arızalar arası süre, onarım süresi ve bakım maliyeti|MTBF;MTTR;Bakım maliyeti;Kritiklik|CNC-04 MTBF;Pres hattı MTTR;Aylık bakım maliyeti
+PM-TL|Alet & Kalıp Yönetimi|Kalıp ömrü, alet zimmeti ve bileme takibi|Kalıp ömrü;Alet zimmeti;Bileme;Kalibrasyon bağlantısı|Kesme kalıbı ömrü;Tork anahtarı zimmeti;Freze ucu bileme`},
+ {id:"crm", name:"Müşteri İlişkileri (CRM)", ref:"SAP Sales/Service Cloud", unit:"tl", depts:["satis"], mods:`
+CRM-LD|Potansiyel Müşteri|Lead toplama, puanlama, nitelendirme ve atama|Lead toplama;Puanlama;Nitelendirme;Atama|Fuar lead'i;Web formu talebi;OEM tedarikçi portalı daveti
+CRM-OP|Fırsat & Satış Hunisi|Fırsat aşamaları, olasılık, rakip ve kazanma/kaybetme|Aşamalar;Olasılık;Rakip;Kazanma/kaybetme|Yeni OEM model fırsatı;Yedek parça ihracat fırsatı;Tier-1 tedarik fırsatı
+CRM-AC|Firma & Kişi|Firma hiyerarşisi, kişiler ve ilişki haritası|Firma kartı;Kişiler;Hiyerarşi;İlişki haritası|Yeni firma kaydı;Karar verici güncellemesi;Bayi hiyerarşisi
+CRM-ACT|Aktivite & Ziyaret|Görüşme, ziyaret, toplantı ve takvim|Ziyaret planı;Görüşme notu;Takvim;Görev|Müşteri ziyareti;Teknik toplantı;Telefon görüşmesi
+CRM-CPQ|Teklif & CPQ|Konfigürasyon, fiyat motoru ve teklif dokümanı|Konfigürasyon;Fiyat motoru;Teklif dokümanı;Onay|Yıllık fiyat CPQ teklifi;Paket teklif;Revize fiyat
+CRM-MK|Kampanya & Pazarlama|Segment, e-posta kampanyası, fuar ve dönüşüm|Segment;E-posta kampanyası;Fuar;Dönüşüm|Elecfair kampanyası;Aylık bülten;Yeni ürün lansmanı
+CRM-FC|Satış Tahmini|Temsilci bazlı tahmin, kota ve gerçekleşme|Kota;Tahmin;Gerçekleşme;Huni ağırlıklandırma|Q1 satış tahmini;Bölge kotası;Temsilci tahmini
+CRM-SV|Servis Talepleri|Müşteri servis talebi, SLA, eskalasyon ve çözüm|Talep kaydı;SLA;Eskalasyon;Çözüm|Arıza servis talebi;Yerinde test talebi;Doküman talebi
+CRM-FS|Saha Servis|Teknisyen atama, rota, servis formu ve parça kullanımı|Teknisyen atama;Rota;Servis formu;Parça kullanımı|Müşteri hattında destek;Sahada parça analizi;Periyodik bakım ziyareti
+CRM-WR|Garanti & Servis Sözleşmesi|Garanti kayıtları, sözleşmeler ve hak kontrolü|Garanti kaydı;Servis sözleşmesi;Hak kontrolü;Yenileme|Garanti talebi;Bakım sözleşmesi yenileme
+CRM-PT|Müşteri Portalı|Sipariş takibi, doküman ve talep self-servisi|Sipariş takibi;Doküman indirme;Talep açma;Fatura görüntüleme|Portal erişim talebi;Doküman paylaşımı
+CRM-NPS|Müşteri Memnuniyeti (NPS)|Anket, NPS skoru ve geri bildirim analizi|Anket;NPS;Geri bildirim;Kapanış döngüsü|Teslimat sonrası anket;Yıllık memnuniyet anketi
+CRM-LY|Bayi & Sadakat|Bayi performansı, prim ve sadakat programı|Bayi performansı;Prim;Sadakat puanı;Bayi portalı|Bayi prim hesabı;Yeni bayi başvurusu`},
+ {id:"hcm", name:"İnsan Kaynakları (HCM)", ref:"SAP SuccessFactors", unit:"prio", depts:["ik"], mods:`
+HR-PA|Personel Ana Verisi|Özlük dosyası, sözleşme ve kişisel bilgiler|Özlük dosyası;Sözleşme;Kişisel bilgiler;Belgeler|İşe giriş kaydı;Adres güncellemesi;Sözleşme yenileme
+HR-OM|Organizasyon Yönetimi|Organizasyon şeması, pozisyonlar ve norm kadro|Organizasyon şeması;Pozisyon;Norm kadro;Raporlama hattı|Yeni pozisyon;Norm kadro revizyonu
+HR-RC|İşe Alım|İlan, aday havuzu, mülakat ve teklif|İlan;Aday havuzu;Mülakat;Teklif|Montaj hattı operatörü ilanı;Kalite mühendisi mülakatı;Teklif mektubu
+HR-ON|Oryantasyon|İşe başlangıç planı, zimmet, mentor ve ilk 90 gün|Oryantasyon planı;Zimmet;Mentor;İlk 90 gün|Yeni operatör oryantasyonu;Mühendis oryantasyonu
+HR-TM|Puantaj & Vardiya|Kart okuma, vardiya planı ve fazla mesai|Vardiya planı;Kart okuma;Fazla mesai;Devamsızlık|Vardiya değişim talebi;Fazla mesai kaydı;Eksik okutma|self
+HR-LV|İzin Yönetimi|İzin talebi, bakiye, onay ve takvim|İzin talebi;Bakiye;Onay;Takvim|Yıllık izin talebi;Mazeret izni;Rapor kaydı|self
+HR-PY|Bordro|Maaş hesaplama, SGK, vergi ve bordro pusulası|Bordro hesaplama;SGK bildirgesi;Vergi;Bordro pusulası|Kasım bordrosu;Fark bordrosu;SGK bildirgesi|self
+HR-PF|Performans & Hedef|OKR, 360° değerlendirme ve dönem sonu görüşmesi|OKR;360° değerlendirme;Ara görüşme;Dönem sonu|2026 dönem sonu değerlendirme;OKR güncellemesi;360° geri bildirim|self
+HR-SK|Yetkinlik Matrisi|Beceri matrisi, sertifikalar ve yetkinlik açığı|Beceri matrisi;Sertifika;Yetkinlik açığı;Çok yönlülük|Kaynak sertifikası;CNC yetkinlik seviyesi;Forklift ehliyeti
+HR-LMS|Eğitim Yönetimi (LMS)|Eğitim planı, katılım, sınav ve sertifika|Eğitim planı;Katılım;Sınav;Sertifika|İSG tazeleme eğitimi;Yalın üretim eğitimi;ISO 9001 farkındalık|self
+HR-CB|Ücret & Prim|Ücret skalası, prim hesaplama ve yan haklar|Ücret skalası;Prim;Yan haklar;Ücret artışı|Verimlilik primi;Yıllık ücret artışı;Satış primi
+HR-SC|Kariyer & Yedekleme|Kariyer yolları, yedekleme planı ve yetenek havuzu|Kariyer yolu;Yedekleme planı;Yetenek havuzu;9 kutu|Vardiya amiri yedeklemesi;Kritik pozisyon analizi
+HR-ESS|Çalışan Self-Servis|Belge talebi, bilgi güncelleme, duyuru ve anket|Belge talebi;Bilgi güncelleme;Duyurular;Anket|Çalışma belgesi talebi;IBAN güncellemesi|self
+HR-SG|Öneri Sistemi (Kaizen)|Çalışan iyileştirme önerileri, değerlendirme ve ödül|Öneri girişi;Değerlendirme;Uygulama;Ödül|Fikstür iyileştirme önerisi;Enerji tasarrufu önerisi;5S önerisi|self`},
+ {id:"ehs", name:"İSG & Çevre (EHS)", ref:"SAP EHS · ISO 45001/14001", unit:"prio", depts:["isg"], mods:`
+EHS-INC|Olay & Kaza Bildirimi|Ramak kala, iş kazası ve olay araştırması|Ramak kala;İş kazası;Olay araştırması;Aksiyon|Ramak kala: forklift;El yaralanması;Kimyasal dökülme|self
+EHS-RA|Risk Değerlendirme|Tehlike tanımlama, Fine-Kinney skoru ve kontrol önlemleri|Tehlike tanımlama;Fine-Kinney;Kontrol önlemleri;Gözden geçirme|Kaynakhane risk değerlendirmesi;Boyahane risk analizi
+EHS-PPE|KKD Zimmet|Kişisel koruyucu donanım zimmeti ve değişim takibi|KKD zimmeti;Değişim periyodu;Stok;Uygunluk|Eldiven değişimi;Baret zimmeti;Gözlük talebi|self
+EHS-PTW|İş İzinleri|Sıcak çalışma, yüksekte çalışma, kapalı alan ve LOTO|Sıcak çalışma;Yüksekte çalışma;Kapalı alan;LOTO|Çatı bakım izni;Tank içi çalışma izni;Kaynak sıcak iş izni
+EHS-ENV|Çevre & Atık|Atık beyanı, emisyon, çevre izinleri ve karbon ayak izi|Atık beyanı;Emisyon;Çevre izni;Karbon ayak izi|Tehlikeli atık sevki;Emisyon ölçümü;Karbon raporu
+EHS-OH|Sağlık Gözetimi|Periyodik muayene, işe giriş muayenesi ve odyometri|Periyodik muayene;İşe giriş muayenesi;Odyometri;Sağlık raporu|Periyodik muayene;Odyometri testi
+EHS-EM|Acil Durum|Acil durum planı, tatbikat, ekipler ve ekipman kontrolü|Acil durum planı;Tatbikat;Ekipler;Ekipman kontrolü|Yangın tatbikatı;Yangın tüpü kontrolü`},
+ {id:"plm", name:"Ar-Ge & Proje (PLM/PS)", ref:"SAP PLM · PS", unit:"tl", depts:["arge"], mods:`
+PLM-PRJ|Proje Yönetimi|Proje planı, WBS, kilometre taşları ve risk|WBS;Gantt;Kilometre taşı;Risk|Yeni kaliper serisi projesi;ERP geçiş projesi
+PLM-PC|Proje Maliyet|Proje bütçesi, gerçekleşen ve tamamlanma tahmini|Proje bütçesi;Gerçekleşen;EAC;Kazanılmış değer|Proje bütçe revizyonu;Kazanılmış değer raporu
+PLM-RS|Kaynak Planlama|Mühendis kapasitesi ve proje kaynak ataması|Kaynak havuzu;Atama;Kapasite;Çakışma|Tasarım ekibi ataması;Kapasite çakışması
+PLM-ECN|Mühendislik Değişikliği|ECR/ECN, etki analizi ve yürürlük tarihi|ECR;ECN;Etki analizi;Yürürlük|Disk kalınlığı ECN;Bağlantı elemanı ECR
+PLM-CAD|CAD & Teknik Doküman|Çizim sürümleri, PDM ve teknik dosya|Çizim arşivi;Sürüm;PDM;Teknik dosya|Kaliper çizimi rev.C;Montaj resmi;Teknik dosya
+PLM-LC|Ürün Yaşam Döngüsü|Ürün portföyü, faz geçişleri ve ürün sonlandırma|Portföy;Faz geçişi;Sonlandırma;Uyumluluk|Eski seri sonlandırma;Yeni ürün faz geçişi`},
+ {id:"eff", name:"Verimlilik Motoru", ref:"EvG çekirdek", unit:"prio", depts:["ik","uretim"], mods:`
+EFF-BC|Mavi Yaka Verimliliği|Kişisel OEE: kullanılabilirlik × performans × kalite|Kişisel OEE;Vardiya bazlı ölçüm;Fire etkisi;Duruş etkisi|Vardiya ölçümü|self
+EFF-WC|Beyaz Yaka Verimliliği|Ağırlıklı skor: hedef, zamanında teslim, iş kalitesi, yetkinlik|OKR gerçekleşme;Zamanında teslim;İş kalitesi;Yetkinlik|Dönem skoru|self
+EFF-EQ|Ekipman Verimliliği|Makine OEE, kullanım oranı ve altı büyük kayıp|Makine OEE;Kullanım oranı;Kayıp ağacı;Altı büyük kayıp|Montaj hattı-1 kayıp analizi;Pres hattı kullanım oranı;Boya hattı hız kaybı
+EFF-DP|Departman Karşılaştırma|Departman skorları, eğilim ve hedef kıyası|Departman skoru;Eğilim;Kıyaslama;Hedef|Aylık karşılaştırma
+EFF-IN|Prim & Hakediş Bağlantısı|Verimlilik skorunun prim ve hakedişe aktarılması|Prim kuralları;Eşik değerleri;Hakediş;Onay|Aralık verimlilik primi;Prim eşik revizyonu;Hakediş onayı
+EFF-GC|Kişisel Gelişim Eğrisi|12 haftalık eğilim, yetkinlik açığı ve gelişim planı|Eğilim;Gelişim planı;Mentor;Eğitim önerisi|Gelişim planı|self`},
+ {id:"bi", name:"Analitik & Raporlama", ref:"SAP Analytics Cloud", unit:"prio", depts:["bt","finans"], mods:`
+BI-EX|Yönetim Kokpiti|Üst yönetim için tek ekranda KPI özeti ve uyarılar|KPI özeti;Eğilim;Uyarılar;Detaya inme|Aylık yönetim raporu;KPI sapma uyarısı
+BI-KPI|KPI Kütüphanesi|KPI tanımları, formüller, hedefler ve sahipleri|KPI tanımı;Formül;Hedef;Sahip|OEE tanımı güncellemesi;Yeni KPI: ppm
+BI-RD|Rapor Tasarımcı|Sürükle-bırak rapor ve pano tasarımı|Rapor şablonu;Pano;Filtreler;Paylaşım|Satış panosu;Stok raporu;Kalite panosu
+BI-SC|Zamanlanmış Raporlar|Otomatik rapor dağıtımı ve arşiv|Zamanlama;Alıcı listesi;Format;Arşiv|Haftalık OEE raporu;Aylık finans raporu`},
+ {id:"adm", name:"Platform & Yönetim", ref:"SAP BTP · Basis", unit:"prio", depts:["bt"], mods:`
+ADM-US|Kullanıcı Yönetimi|Kullanıcı hesapları, şifre politikası ve oturumlar|Kullanıcılar;Şifre politikası;Oturumlar;Tek oturum açma|Yeni kullanıcı;Şifre sıfırlama;Hesap kilidi
+ADM-RL|Rol & Yetki|Rol tanımları, yetki matrisi ve görev ayrılığı|Roller;Yetki matrisi;Görev ayrılığı;Yetki gözden geçirme|Rol yetki değişikliği;Görev ayrılığı ihlali
+ADM-WF|Onay Akışları|Belge türüne göre onay zincirleri ve vekâlet|Akış tasarımı;Onay seviyeleri;Vekâlet;SLA|Satınalma onay akışı;İzin onay zinciri;Vekâlet tanımı
+ADM-MDG|Ana Veri Yönetişimi|Ana veri talebi, kalite kuralları ve mükerrer kontrolü|Veri talebi;Kalite kuralları;Mükerrer kontrolü;Sahiplik|Mükerrer cari birleştirme;Malzeme veri talebi
+ADM-INT|Entegrasyon (API · EDI)|Banka, GİB, IoT ve EDI bağlantıları|REST API;EDI;Banka;GİB;IoT|GİB bağlantı hatası;Banka API anahtarı;EDI mesajı
+ADM-DMS|Doküman Yönetimi|Merkezi doküman arşivi, sürüm, erişim ve saklama|Arşiv;Sürüm;Erişim;Saklama süresi|Sözleşme arşivi;Saklama süresi revizyonu
+ADM-COL|İletişim & Duyurular|Duyurular, kanallar ve kayıtlar üzerinde yorumlaşma|Duyurular;Kanallar;Yorumlar;Bildirimler|Vardiya duyurusu;Bakım duyurusu;Yemekhane menüsü|self
+ADM-AUD|Denetim İzi|Kim, neyi, ne zaman değiştirdi kaydı|Değişiklik kaydı;Giriş kaydı;Dışa aktarım;Saklama|Yetki değişikliği;Kritik alan değişikliği
+ADM-NT|Bildirim Merkezi|E-posta, SMS ve uygulama içi bildirim kuralları|Kural;Kanal;Şablon;Sessiz saatler|Onay hatırlatıcısı;SLA aşım bildirimi
+ADM-SYS|Sistem Ayarları|Şirket, mali dönem, para birimi ve yedekleme|Şirket bilgileri;Mali dönem;Para birimi;Yedekleme|Dönem açılışı;Kur kaynağı ayarı;Yedekleme planı`}
+];
+const MODS = {};
+SYS.forEach(s => {
+  s.list = s.mods.trim().split("\n").map(line => {
+    const [code, name, desc, subs, samples, flag] = line.split("|");
+    const m = {code, name, desc, subs:subs.split(";"), samples:samples.split(";"), self:flag === "self", sys:s, active:true};
+    MODS[code] = m; return m;
+  });
+});
+const MOD_COUNT = Object.keys(MODS).length;
+
+/* ---------- Departmanlar & çalışanlar ---------- */
+const DEPTS = [
+ {id:"uretim", name:"Üretim", head:"Ahmet Kaya", htitle:"Üretim Müdürü", n:10, mavi:.85, mt:["Montaj Hattı Operatörü","Kaynak Robotu Operatörü","Pres Operatörü","Boya Hattı Operatörü","CNC Operatörü","Hat Sonu Test Operatörü"], bt:["Üretim Mühendisi","Vardiya Amiri","Proses Mühendisi"], sys:["pp","pm","ehs","eff"]},
+ {id:"kalite", name:"Kalite", head:"Selin Öztürk", htitle:"Kalite Müdürü", n:6, mavi:.5, mt:["Kalite Kontrolcü","Ölçüm Teknisyeni"], bt:["Kalite Mühendisi","Tedarikçi Kalite Mühendisi"], sys:["qm","pp"]},
+ {id:"bakim", name:"Bakım", head:"Murat Aydın", htitle:"Bakım Şefi", n:5, mavi:.8, mt:["Elektrik Bakım Teknisyeni","Mekanik Bakım Teknisyeni"], bt:["Bakım Planlama Uzmanı"], sys:["pm","eff"]},
+ {id:"depo", name:"Depo & Lojistik", head:"Hakan Çelik", htitle:"Lojistik Müdürü", n:6, mavi:.7, mt:["Forklift Operatörü","Depo Sorumlusu","Sevkiyat Elemanı"], bt:["Lojistik Uzmanı"], sys:["scm","mm","sd"]},
+ {id:"planlama", name:"Planlama", head:"Gizem Koç", htitle:"Planlama Müdürü", n:4, mavi:0, mt:[], bt:["Üretim Planlama Uzmanı","MRP Uzmanı"], sys:["pp","scm"]},
+ {id:"satinalma", name:"Satınalma", head:"Okan Yıldız", htitle:"Satınalma Müdürü", n:5, mavi:0, mt:[], bt:["Satınalma Uzmanı","Tedarikçi Geliştirme Uzmanı"], sys:["mm","scm","qm"]},
+ {id:"satis", name:"Satış & CRM", head:"Deniz Aksoy", htitle:"Satış Direktörü", n:6, mavi:0, mt:[], bt:["Satış Temsilcisi","Teklif Mühendisi","Müşteri Temsilcisi"], sys:["sd","crm"]},
+ {id:"finans", name:"Finans & Muhasebe", head:"Canan Erdem", htitle:"Finans Müdürü", n:5, mavi:0, mt:[], bt:["Muhasebe Uzmanı","Maliyet Analisti","Finans Uzmanı"], sys:["fi","bi"]},
+ {id:"ik", name:"İnsan Kaynakları", head:"Pınar Şimşek", htitle:"İK Müdürü", n:4, mavi:0, mt:[], bt:["İK Uzmanı","Bordro Uzmanı","Eğitim Uzmanı"], sys:["hcm","eff"]},
+ {id:"arge", name:"Ar-Ge & Mühendislik", head:"Emre Doğan", htitle:"Ar-Ge Müdürü", n:5, mavi:.2, mt:["Prototip Teknisyeni"], bt:["Tasarım Mühendisi","Proje Mühendisi"], sys:["plm","pp"]},
+ {id:"isg", name:"İSG & Çevre", head:"Serkan Polat", htitle:"İSG Müdürü", n:3, mavi:.34, mt:["İSG Teknisyeni"], bt:["İş Güvenliği Uzmanı","Çevre Mühendisi"], sys:["ehs"]},
+ {id:"bt", name:"Bilgi Teknolojileri", head:"Burak Şahin", htitle:"BT Müdürü", n:4, mavi:0, mt:[], bt:["Sistem Yöneticisi","ERP Uzmanı","Yazılım Geliştirici"], sys:["adm","bi"]}
+];
+const DEPT = Object.fromEntries(DEPTS.map(d => [d.id, d]));
+const FIRST = ["Ali","Ayşe","Fatma","Mustafa","Hüseyin","Emine","Hasan","İbrahim","Zehra","Yusuf","Merve","Ömer","Kübra","Recep","Esra","Kemal","Burcu","Volkan","Tuğba","Cem","Sibel","Onur","Derya","Barış","Gamze","Tolga","Nur","Erkan","Seda","Uğur","Aslı","Levent","Özge","Sinan","Ebru","Kaan","Hande","Gökhan","İrem","Serdar"];
+const LAST = ["Yıldırım","Öztürk","Aydın","Özdemir","Arslan","Doğan","Kılıç","Aslan","Çetin","Kara","Koç","Kurt","Özkan","Şimşek","Polat","Erdoğan","Güneş","Tekin","Bulut","Ünal","Acar","Karaca","Yavuz","Avcı","Sarı","Bozkurt","Uçar","Ateş","Kaplan","Tunç"];
+
+// Mavi yaka: kişisel OEE. Beyaz yaka: ağırlıklı skor. Ağırlıklar ve formüller Verimlilik sayfasında açıkça gösterilir.
+const W = {okr:.40, sla:.25, qual:.20, comp:.15};
+function maviScore(x){
+  const run = x.plan - x.down, total = x.good + x.scrap;
+  const K = run / x.plan, P = Math.min(1, total * x.std / run), Q = total ? x.good / total : 0;
+  return {K, P, Q, s:K*P*Q, run, total};
+}
+const beyazScore = x => W.okr*x.okr + W.sla*x.sla + W.qual*x.qual + W.comp*x.comp;
+
+const EMP = [];
+(function genEmp(){
+  const r = rng("evg-personel"), used = new Set(["Mehmet Yılmaz","Elif Demir"]);
+  let id = 1001;
+  DEPTS.forEach(d => {
+    for (let i = 0; i < d.n; i++) {
+      let name;
+      if (d.id === "uretim" && i === 0) name = "Mehmet Yılmaz";
+      else if (d.id === "satinalma" && i === 0) name = "Elif Demir";
+      else { do { name = pick(r, FIRST) + " " + pick(r, LAST); } while (used.has(name)); used.add(name); }
+      const collar = (d.id === "uretim" && i === 0) ? "mavi" : (d.id === "satinalma" && i === 0) ? "beyaz" : (r() < d.mavi ? "mavi" : "beyaz");
+      const title = (d.id === "uretim" && i === 0) ? "Montaj Hattı Operatörü" : (d.id === "satinalma" && i === 0) ? "Satınalma Uzmanı" : pick(r, collar === "mavi" ? d.mt : d.bt);
+      const e = {id:"P" + (id++), name, dept:d.id, title, collar, since: 2008 + Math.floor(r()*18), shift: collar === "mavi" ? pick(r, ["A","B","C"]) : "Gündüz"};
+      if (collar === "mavi") {
+        const std = +(1.5 + r()*4.5).toFixed(1), down = Math.round(12 + r()*68), plan = 480;
+        const factor = .78 + r()*.3, total = Math.floor((plan - down) * factor / std);
+        const scrap = Math.max(0, Math.round(total * (.004 + r()*.045)));
+        e.m = {plan, down, std, good: total - scrap, scrap};
+        Object.assign(e, maviScore(e.m));
+      } else {
+        e.m = {okr: .55 + r()*.45, sla: .6 + r()*.4, qual: .7 + r()*.3, comp: .55 + r()*.4};
+        e.s = beyazScore(e.m);
+      }
+      const drift = (r() - .4) * .012;
+      e.hist = Array.from({length:12}, (_, k) => clamp(e.s - drift*(11-k) + (r()-.5)*.05, .35, 1));
+      e.hist[11] = e.s;
+      EMP.push(e);
+    }
+  });
+})();
+const deptScore = id => avg(EMP.filter(e => e.dept === id).map(e => e.s));
+
+/* ---------- Roller, personalar, yetkiler ---------- */
+const ROLES = {
+  mavi:  {label:"Mavi Yaka",  group:"Çalışan",  dot:"#1F5FAD"},
+  beyaz: {label:"Beyaz Yaka", group:"Çalışan",  dot:"#0B7570"},
+  dept:  {label:"Departman",  group:"Yönetici", dot:"#A5531B"},
+  mudur: {label:"Üst Yönetim", group:"Müdürler", dot:"#8C6A12"},
+  admin: {label:"Sistem Admin", group:"BT",      dot:"#A3243A"}
+};
+const PERM_LBL = {none:"—", read:"Okur", write:"Yazar"};
+const P = (o, def="none") => Object.fromEntries(SYS.map(s => [s.id, o[s.id] || def]));
+const PERMS = {
+  mavi:  P({}),
+  beyaz: P({mm:"write", scm:"read", qm:"read", fi:"read", bi:"read"}),
+  dept:  P({pp:"write", pm:"write", qm:"read", scm:"read", ehs:"write", hcm:"read", eff:"write", bi:"read", plm:"read"}),
+  mudur: P({bi:"write", eff:"write", adm:"none"}, "read"),
+  admin: P({}, "write")
+};
+const SELF_ROLES = ["mavi","beyaz"];
+
+const state = {
+  role: (store("evg.role") in ROLES) ? store("evg.role") : "mudur",
+  dept: "uretim", modTab: "rec", recQ: "", recSt: "",
+  sort: {k:"s", d:-1}, effCollar: "all", effDept: "all", userQ: ""
+};
+const ME = () => {
+  const r = state.role;
+  if (r === "mavi") return EMP.find(e => e.name === "Mehmet Yılmaz");
+  if (r === "beyaz") return EMP.find(e => e.name === "Elif Demir");
+  if (r === "dept") { const d = DEPT[state.dept]; return {name:d.head, title:d.htitle + " · " + d.name}; }
+  if (r === "mudur") return {name:"Zeynep Arslan", title:"Genel Müdür"};
+  return {name:"Burak Şahin", title:"BT Müdürü · Sistem Yöneticisi"};
+};
+function access(m, role = state.role){
+  if (!m.active) return "none";
+  if (m.self && SELF_ROLES.includes(role)) return "write";
+  return PERMS[role][m.sys.id];
+}
+
+/* ---------- Kayıt üretimi (modül başına, ilk açılışta) ---------- */
+const FLOW = ["Taslak","Onay Bekliyor","İşlemde","Tamamlandı"];
+const ST_CLS = {"Taslak":"", "Onay Bekliyor":"warn", "İşlemde":"info", "Tamamlandı":"good", "Reddedildi":"bad"};
+const PRIO = ["Düşük","Orta","Yüksek","Kritik"];
+const RECS = {};
+function records(m){
+  if (RECS[m.code]) return RECS[m.code];
+  const r = rng("kayit-" + m.code);
+  const pool = EMP.filter(e => m.sys.depts.includes(e.dept));
+  const pre = m.code.split("-")[1].toUpperCase().slice(0,4);
+  const out = [];
+  let seq = 5200 + Math.floor(r()*400);
+  for (let i = 0; i < 24; i++) {
+    seq -= 7 + Math.floor(r()*30);
+    const roll = r();
+    const st = roll < .1 ? "Taslak" : roll < .3 ? "Onay Bekliyor" : roll < .56 ? "İşlemde" : roll < .94 ? "Tamamlandı" : "Reddedildi";
+    const d = new Date(TODAY); d.setDate(d.getDate() - Math.floor(i*2.8 + r()*3));
+    const o = pool.length ? pick(r, pool) : EMP[0];
+    const rec = {id:`${pre}-26-${seq}`, title:pick(r, m.samples), owner:o.name, dept:o.dept, date:d, st,
+      val: m.sys.unit === "tl" ? Math.round((4000 + Math.pow(r(), 2.2)*2.6e6)/100)*100 : m.sys.unit === "adet" ? 10 + Math.floor(r()*1200) : pick(r, PRIO),
+      log:[]};
+    const idx = st === "Reddedildi" ? 1 : FLOW.indexOf(st);
+    for (let k = 0; k <= idx; k++) { const ld = new Date(d); ld.setHours(9 + k*2, (k*17) % 60); rec.log.push({t:ld, who: k === 0 ? o.name : DEPT[o.dept].head, txt: k === 0 ? "Kayıt oluşturuldu" : "Durum: " + FLOW[k]}); }
+    if (st === "Reddedildi") rec.log.push({t:d, who:DEPT[o.dept].head, txt:"Reddedildi: eksik bilgi"});
+    out.push(rec);
+  }
+  return RECS[m.code] = out;
+}
+const valCol = s => s.unit === "tl" ? "Tutar" : s.unit === "adet" ? "Miktar" : "Öncelik";
+const valFmt = (s, v) => s.unit === "tl" ? tl(v) : s.unit === "adet" ? nf(v) + " adet" : v;
+
+/* ---------- Denetim izi ---------- */
+const AUDIT = [];
+(function(){
+  const r = rng("audit"), acts = ["giriş yaptı","FI-GL yevmiye fişini onayladı","MM-PR talebini ilerletti","QM-NCR kaydı açtı","HR-LV izin talebini onayladı","rol yetkisini güncelledi","PP-PO iş emrini kapattı","SD-QT teklifini revize etti","PM-WO iş emrini tamamladı","EHS-INC ramak kala bildirdi"];
+  for (let i = 0; i < 12; i++) { const t = new Date(TODAY); t.setHours(8 + Math.floor(i/2), (i*23) % 60); AUDIT.unshift({t, who:pick(r, EMP).name, txt:acts[i % acts.length]}); }
+})();
+function audit(txt){ AUDIT.unshift({t:new Date(), who:ME().name, txt}); }
+
+/* ---------- Grafik yardımcıları ---------- */
+function spark(vals, w=96, h=26){
+  const mn = Math.min(...vals), mx = Math.max(...vals), rg = (mx - mn) || 1;
+  const pts = vals.map((v, i) => [i*(w-4)/(vals.length-1) + 2, h - 3 - (v - mn)/rg*(h-6)]);
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+  const l = pts[pts.length-1];
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path class="area" d="${d}L${l[0].toFixed(1)} ${h}L2 ${h}Z"/><path d="${d}"/><circle cx="${l[0].toFixed(1)}" cy="${l[1].toFixed(1)}" r="2.6"/></svg>`;
+}
+function niceMax(v){ const p = Math.pow(10, Math.floor(Math.log10(v || 1))); return Math.ceil(v / p / (v/p > 5 ? 2 : 1)) * p * (v/p > 5 ? 2 : 1); }
+function barChart(vals, labels, {fmt = v => nf(v), target = null, h = 200, title = ""} = {}){
+  const W0 = 640, padL = 54, padB = 26, padT = 12, cw = W0 - padL - 8, ch = h - padB - padT;
+  const mx = niceMax(Math.max(...vals, target || 0));
+  const bw = cw / vals.length;
+  let g = "";
+  for (let i = 0; i <= 4; i++) { const y = padT + ch - ch*i/4; g += `<line class="ax" x1="${padL}" x2="${W0-8}" y1="${y}" y2="${y}"/><text x="${padL-8}" y="${y+4}" text-anchor="end" font-size="11">${fmt(mx*i/4)}</text>`; }
+  vals.forEach((v, i) => { const bh = v/mx*ch, x = padL + i*bw + bw*.18; g += `<rect class="bfill" x="${x.toFixed(1)}" y="${(padT+ch-bh).toFixed(1)}" width="${(bw*.64).toFixed(1)}" height="${bh.toFixed(1)}" rx="2"><title>${esc(labels[i])}: ${fmt(v)}</title></rect><text x="${(x + bw*.32).toFixed(1)}" y="${h-8}" text-anchor="middle" font-size="11">${esc(labels[i])}</text>`; });
+  if (target) { const y = padT + ch - target/mx*ch; g += `<line class="tline" x1="${padL}" x2="${W0-8}" y1="${y}" y2="${y}"/><text x="${padL+4}" y="${y-5}" font-size="11">Hedef ${fmt(target)}</text>`; }
+  return `<svg viewBox="0 0 ${W0} ${h}" width="100%" role="img" aria-label="${esc(title)}">${g}</svg>`;
+}
+const MONTHS = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+function hbar(label, v, href){ const b = band(v); return `<div class="hrow"><a href="${href}">${esc(label)}</a><div class="bar ${b.c}"><i style="width:${(v*100).toFixed(1)}%"></i></div><b class="num" style="text-align:right">${pct(v)}</b></div>`; }
+function gauge(v, label){
+  return `<div class="gauge"><svg viewBox="0 0 140 84" role="img" aria-label="${esc(label)} ${pct(v)}"><path class="trk" d="M14 72 A56 56 0 0 1 126 72" pathLength="100"/><path class="val" d="M14 72 A56 56 0 0 1 126 72" pathLength="100" stroke-dasharray="${(clamp(v,0,1)*100).toFixed(1)} 100"/><text class="big" x="70" y="68" text-anchor="middle">${pct(v)}</text></svg><span class="small muted">${esc(label)}</span></div>`;
+}
+
+/* =====================================================================
+   Görünümler
+   ===================================================================== */
+function renderRoles(){
+  $("#roles").innerHTML = Object.entries(ROLES).map(([k, r]) =>
+    `<button class="role-tab" role="tab" aria-selected="${k === state.role}" data-act="role" data-v="${k}" style="--dot:${r.dot}"><small>${r.group}</small><span>${r.label}</span></button>`).join("");
+  const me = ME();
+  $("#who").innerHTML = `<div class="av" aria-hidden="true">${esc(initials(me.name))}</div><div class="t"><b>${esc(me.name)}</b><span>${esc(me.title)}</span></div>`;
+  document.body.dataset.role = state.role;
+}
+
+function renderSide(){
+  const route = location.hash.slice(1) || "home", role = state.role;
+  const link = (href, label, code = "") => `<a href="#${href}" class="${route === href ? "on" : ""}"${route === href ? ' aria-current="page"' : ""}>${code ? `<span class="c">${code}</span>` : ""}${esc(label)}</a>`;
+  let h = link("home", "Ana sayfa") + link("eff", SELF_ROLES.includes(role) ? "Verimliliğim" : "Verimlilik");
+  if (!SELF_ROLES.includes(role)) h += link("depts", "Departmanlar") + link("map", "Modül haritası");
+  else h += link("map", "Modül haritası");
+  if (SELF_ROLES.includes(role)) {
+    const selfMods = Object.values(MODS).filter(m => m.self && m.active && PERMS[role][m.sys.id] === "none");
+    if (selfMods.length) h += `<div class="grp"><div class="gh">Benim alanım <em>${selfMods.length}</em></div>${selfMods.map(m => link("m." + m.code, m.name, m.code)).join("")}</div>`;
+  }
+  SYS.forEach(s => {
+    const mods = s.list.filter(m => access(m) !== "none" && !(SELF_ROLES.includes(role) && m.self && PERMS[role][s.id] === "none"));
+    if (!mods.length) return;
+    const open = mods.some(m => route === "m." + m.code) || store("evg.g." + s.id) !== "0";
+    h += `<div class="grp"><button class="gh" data-act="grp" data-v="${s.id}" aria-expanded="${open}">${esc(s.name)} <em>${mods.length}</em></button><div ${open ? "" : "hidden"}>${mods.map(m => link("m." + m.code, m.name, m.code)).join("")}</div></div>`;
+  });
+  const vis = Object.values(MODS).filter(m => access(m) !== "none").length;
+  h += `<div class="sep"></div><div class="note">Bu görünümde <b>${vis}</b> / ${MOD_COUNT} modül açık. Yetkiler Sistem Admin → Rol &amp; Yetki matrisinden değişir.<br><br>EvG test v0.1 · Tüm veriler örnektir.</div>`;
+  $("#side").innerHTML = h;
+}
+
+/* ---------- Mavi yaka: atölye terminali ---------- */
+const MV = {
+  elapsed: 312, plan: 480,
+  stops: [{min:12, reason:"Takım değişimi", t:"08:40"}, {min:8, reason:"Malzeme bekleme", t:"10:15"}],
+  wo: [
+    {no:"İE-26-24117", part:"Kaliper montajı · KLP-220 sol", std:0.9, target:320, good:180, scrap:2, run:true},
+    {no:"İE-26-24121", part:"Kaliper montajı · KLP-220 sağ", std:0.9, target:320, good:118, scrap:1, run:false},
+    {no:"İE-26-24130", part:"Kaliper montajı · KLP-240 (model geçişi)", std:1.0, target:200, good:0, scrap:0, run:false}
+  ],
+  stopOpen: false
+};
+function mvCalc(){
+  const down = MV.stops.reduce((s, x) => s + x.min, 0), run = MV.elapsed - down;
+  const total = MV.wo.reduce((s, w) => s + w.good + w.scrap, 0), good = MV.wo.reduce((s, w) => s + w.good, 0);
+  const stdMin = MV.wo.reduce((s, w) => s + (w.good + w.scrap) * w.std, 0);
+  const K = run / MV.elapsed, Praw = stdMin / run, P = Math.min(1, Praw), Q = total ? good / total : 0;
+  return {down, run, total, good, stdMin, K, P, Praw, Q, s: K*P*Q};
+}
+function viewMavi(){
+  const me = ME(), c = mvCalc();
+  return `<div class="kiosk">
+  <div class="shift"><div><span>Vardiya A · 07:00–15:00</span><br><b>${esc(me.name)}</b></div><div><span>Bant / istasyon</span><br><b>Montaj Hattı 1 · İst. 7</b></div><div><span>Takt</span><br><b>54 sn</b></div><div><span>Geçen süre</span><br><b>${MV.elapsed} / ${MV.plan} dk</b></div><div class="clock" aria-label="Saat">12:12</div></div>
+  <div class="split">
+    <div class="stack">
+      <section class="card" aria-labelledby="h-wo"><header><h2 id="h-wo">İş emirlerim</h2><p>Dokunarak adet ve fire girin. Verimlilik anında yeniden hesaplanır.</p></header>
+        <div class="stack">${MV.wo.map((w, i) => `<div class="wo ${w.run ? "run" : ""}">
+          <div class="top2"><div><span class="mono muted">${w.no}</span> <b style="font-size:16px">${esc(w.part)}</b></div><span class="pill ${w.run ? "good" : ""}">${w.run ? "Çalışıyor" : (w.good + w.scrap) ? "Beklemede" : "Sırada"}</span></div>
+          <div class="cnt"><span>İyi <b>${w.good}</b></span><span>Fire <b>${w.scrap}</b></span><span>Hedef <b>${w.target}</b></span><span>Std. süre <b>${nf(w.std,1)}</b> dk/adet</span></div>
+          <div class="bar"><i style="width:${Math.min(100, (w.good/w.target)*100).toFixed(1)}%"></i></div>
+          <div class="bigs"><button class="big-btn g" data-act="wo-good" data-v="${i}">+1 İyi</button><button class="big-btn r" data-act="wo-scrap" data-v="${i}">+1 Fire</button><button class="big-btn" data-act="wo-run" data-v="${i}">${w.run ? "Durdur" : "Başlat"}</button></div>
+        </div>`).join("")}</div>
+      </section>
+      <div class="hazard"><div>
+        <button class="stopbtn" data-act="stop-open" aria-expanded="${MV.stopOpen}">ANDON · DURUŞ BİLDİR</button>
+        ${MV.stopOpen ? `<div class="reasons">${["Arıza","Malzeme bekleme","Ayar / setup","Kalite onayı bekleme","Takım değişimi","Diğer"].map(r => `<button class="big-btn" data-act="stop" data-v="${r}">${r}</button>`).join("")}</div><p class="small muted" style="margin:8px 0 0">Andon çağrısı hat panosuna düşer ve 10 dk duruş olarak işlenir; "Arıza" seçilirse bakım ekibine PM-NT kaydı açılır.</p>` : ""}
+        <div class="list" style="margin-top:10px">${MV.stops.map(s => `<div class="li"><span class="mono small">${s.t}</span><div class="grow"><b>${esc(s.reason)}</b></div><span class="pill warn">${s.min} dk</span></div>`).join("")}</div>
+      </div></div>
+    </div>
+    <div class="stack">
+      <section class="card" aria-labelledby="h-oee"><header><h2 id="h-oee">Vardiya verimliliğim</h2><span class="pill ${band(c.s).c}">${band(c.s).t}</span></header>
+        ${gauge(c.s, "Kişisel OEE")}
+        <div class="kqp" style="margin-top:12px"><div><b>${pct(c.K)}</b><span>Kullanılabilirlik</span></div><div><b>${pct(c.P)}</b><span>Performans</span></div><div><b>${pct(c.Q)}</b><span>Kalite</span></div></div>
+        <div class="formula" style="margin-top:12px">K = ${c.run} / ${MV.elapsed} dk = <b>${pct(c.K)}</b><br>P = ${nf(c.stdMin,1)} std dk / ${c.run} dk = <b>${pct(c.P)}</b>${c.Praw > 1 ? " (üst sınır %100)" : ""}<br>Q = ${c.good} iyi / ${c.total} toplam = <b>${pct(c.Q)}</b><br>OEE = K × P × Q = <b>${pct(c.s)}</b></div>
+      </section>
+      <section class="card"><header><h2>12 haftalık gelişimim</h2><a class="small" href="#m.EFF-GC">Ayrıntı</a></header>${spark(me.hist, 300, 64)}<p class="small muted" style="margin:8px 0 0">Ortalama ${pct(avg(me.hist))} · bu hafta ${pct(me.hist[11])}</p></section>
+      <div class="qtiles">
+        <a class="qt" href="#m.HR-LV"><small>İzin bakiyem</small><b>14 gün</b><span>İzin iste →</span></a>
+        <a class="qt" href="#m.HR-PY"><small>Kasım bordrosu</small><b>38.450 ₺</b><span>Pusulayı gör →</span></a>
+        <a class="qt" href="#m.HR-LMS"><small>Sıradaki eğitim</small><b>İSG tazeleme</b><span>12 Ara · 2 saat →</span></a>
+        <a class="qt" href="#m.EHS-PPE"><small>KKD durumu</small><b>Eldiven: 3 gün</b><span>Değişim iste →</span></a>
+        <a class="qt" href="#m.PM-NT"><small>Makinede sorun mu var?</small><b>Arıza bildir</b><span>Bakıma ilet →</span></a>
+        <a class="qt" href="#m.HR-SG"><small>Kaizen</small><b>Öneri ver</b><span>2 önerin değerlendirmede →</span></a>
+      </div>
+    </div>
+  </div></div>`;
+}
+
+/* ---------- Beyaz yaka ---------- */
+const BY = {
+  tasks: [
+    {t:"Rulo sac RFQ karşılaştırmasını tamamla", due:"Bugün 14:00", mod:"MM-RQ", done:false},
+    {t:"Kauçuk körük siparişi teyidini al", due:"Bugün 17:00", mod:"MM-PO", done:false},
+    {t:"Q4 tedarikçi puan kartlarını gönder", due:"Yarın", mod:"MM-SE", done:false},
+    {t:"Fiyat farkı blokajlı 3 faturayı çöz", due:"9 Ara", mod:"MM-IV", done:false},
+    {t:"2027 sac çerçeve anlaşması taslağı", due:"11 Ara", mod:"MM-CT", done:false},
+    {t:"Yeni tedarikçi denetim planı", due:"13 Ara", mod:"QM-AUD", done:true},
+    {t:"Haftalık satınalma raporu", due:"Dün", mod:"BI-RD", done:true}
+  ],
+  krs: [
+    {o:"Maliyet", kr:"Hammadde birim fiyatında %4 tasarruf", p:.62},
+    {o:"Teslimat", kr:"Tedarikçi zamanında teslim oranı ≥ %95", p:.81},
+    {o:"Risk", kr:"Kritik kalemlerde ikinci tedarikçi onayı (12 kalem)", p:.5},
+    {o:"Dijital", kr:"Tüm siparişlerin SRM portalından teyidi", p:.74}
+  ],
+  approvals: [
+    {t:"Ofis sarf talebi · 4.250 ₺", who:"Burcu Tekin", mod:"MM-PR"},
+    {t:"Nakliye RFQ kazanan seçimi", who:"Kemal Acar", mod:"MM-RQ"}
+  ]
+};
+function byCalc(){
+  const me = ME(), done = BY.tasks.filter(t => t.done).length;
+  const okr = avg(BY.krs.map(k => k.p)), sla = (34 + done) / (40 + BY.tasks.length);
+  const x = {okr, sla, qual: me.m.qual, comp: me.m.comp};
+  return {x, s: beyazScore(x), done};
+}
+function viewBeyaz(){
+  const me = ME(), c = byCalc(), b = band(c.s);
+  return `<div class="ph"><div><div class="eyebrow">${esc(DEPT[me.dept].name)} · ${esc(me.title)}</div><h1>Günaydın ${esc(me.name.split(" ")[0])}, bugün ${BY.tasks.filter(t => !t.done).length} açık işin var</h1></div><a class="btn" href="#m.MM-PR">Yeni satınalma talebi</a></div>
+  <div class="split">
+    <div class="stack">
+      <section class="card"><header><h2>Görevlerim</h2><p>${c.done} / ${BY.tasks.length} tamamlandı</p></header>
+        ${BY.tasks.map((t, i) => `<div class="task ${t.done ? "done" : ""}"><input type="checkbox" id="tk${i}" ${t.done ? "checked" : ""} data-act="task" data-v="${i}"><label for="tk${i}"><b>${esc(t.t)}</b><span>${esc(t.due)} · <span class="mono">${t.mod}</span> ${esc(MODS[t.mod].name)}</span></label><a class="btn sm" href="#m.${t.mod}">Aç</a></div>`).join("")}
+      </section>
+      <section class="card"><header><h2>Hedeflerim (OKR)</h2><p>Bir hedefe tıklayıp ilerlemeyi %10 artırın</p></header>
+        <div class="list">${BY.krs.map((k, i) => `<div class="li"><div class="grow"><b>${esc(k.kr)}</b><span>${esc(k.o)}</span><div class="bar" style="margin-top:6px"><i style="width:${(k.p*100).toFixed(0)}%"></i></div></div><b class="num">${pct(k.p,0)}</b><button class="btn sm" data-act="kr" data-v="${i}" aria-label="${esc(k.kr)} ilerlemesini artır">+%10</button></div>`).join("")}</div>
+      </section>
+    </div>
+    <div class="stack">
+      <section class="card"><header><h2>Verimlilik skorum</h2><span class="pill ${b.c}">${b.t}</span></header>
+        <div class="score-ring"><div class="n">${nf(c.s*100,1)}</div><div class="small muted">100 üzerinden<br>departman ort. ${nf(deptScore(me.dept)*100,1)}</div></div>
+        ${[["Hedef (OKR)", c.x.okr, W.okr], ["Zamanında teslim", c.x.sla, W.sla], ["İş kalitesi", c.x.qual, W.qual], ["Yetkinlik", c.x.comp, W.comp]].map(([l, v, w]) => `<div class="wrow"><span>${l} <span class="muted small">×${nf(w,2)}</span></span><div class="bar"><i style="width:${(v*100).toFixed(1)}%"></i></div><b class="num" style="text-align:right">${pct(v,0)}</b></div>`).join("")}
+        <p class="note">Görev tamamladıkça "zamanında teslim", hedef ilerledikçe "OKR" bileşeni artar. Formül: Verimlilik sayfası.</p>
+      </section>
+      <section class="card"><header><h2>Onayımı bekleyenler</h2></header>
+        ${BY.approvals.length ? BY.approvals.map((a, i) => `<div class="li"><div class="grow"><b>${esc(a.t)}</b><span>${esc(a.who)} · ${a.mod}</span></div><button class="btn sm" data-act="by-appr" data-v="${i}" data-ok="1">Onayla</button><button class="btn sm bad" data-act="by-appr" data-v="${i}" data-ok="0">Reddet</button></div>`).join("") : `<p class="muted small">Bekleyen onay yok.</p>`}
+      </section>
+      <section class="card"><header><h2>Kısayollar</h2></header><div class="chips">${["MM-PR","MM-RQ","MM-PO","MM-SE","HR-LV","HR-PY","HR-PF","HR-LMS"].map(chip).join("")}</div></section>
+    </div>
+  </div>`;
+}
+function chip(code){ const m = MODS[code]; const a = access(m); return `<a class="chip ${a === "none" ? "lock" : ""}" href="#m.${code}"><span class="mono">${code}</span>${esc(m.name)}</a>`; }
+
+/* ---------- Departman görünümü ---------- */
+const APPR = {};
+function deptApprovals(id){
+  if (APPR[id]) return APPR[id];
+  const r = rng("onay-" + id), team = EMP.filter(e => e.dept === id);
+  const kinds = [["Yıllık izin talebi","HR-LV"],["Fazla mesai onayı","HR-TM"],["Satınalma talebi","MM-PR"],["Eğitim talebi","HR-LMS"],["Vardiya değişimi","HR-TM"]];
+  return APPR[id] = Array.from({length:4}, (_, i) => { const k = kinds[(i + Math.floor(r()*5)) % 5]; return {t:k[0], mod:k[1], who:pick(r, team).name, d:fdate(new Date(2026, 11, 8 + i*2))}; });
+}
+function viewDept(id, asHome){
+  const d = DEPT[id], team = EMP.filter(e => e.dept === id);
+  const sc = avg(team.map(e => e.s)), mv = team.filter(e => e.collar === "mavi"), bw = team.filter(e => e.collar === "beyaz");
+  const sorted = [...team].sort((a, b) => {
+    const k = state.sort.k; const va = k === "name" ? a.name : k === "title" ? a.title : a[k], vb = k === "name" ? b.name : k === "title" ? b.title : b[k];
+    return (va > vb ? 1 : va < vb ? -1 : 0) * state.sort.d;
+  });
+  const flagged = team.filter(e => e.s < .62);
+  const appr = deptApprovals(id);
+  const th = (k, l, cls = "") => `<th class="${cls}" aria-sort="${state.sort.k === k ? (state.sort.d > 0 ? "ascending" : "descending") : "none"}"><button data-act="sort" data-v="${k}">${l}${state.sort.k === k ? (state.sort.d > 0 ? " ▲" : " ▼") : ""}</button></th>`;
+  return `${asHome ? `<div class="eyebrow">Departman yöneticisi görünümü · her departmanın ayrı sekmesi</div>` : `<div class="eyebrow"><a href="#depts">Departmanlar</a> / ${esc(d.name)}</div>`}
+  <div class="dtabs" role="tablist" aria-label="Departmanlar">${DEPTS.map(x => `<button role="tab" aria-selected="${x.id === id}" data-act="dept" data-v="${x.id}">${esc(x.name)}</button>`).join("")}</div>
+  <div class="ph"><div><h1>${esc(d.name)}</h1><p class="lede">${esc(d.head)} · ${esc(d.htitle)} · ${team.length} kişi (${mv.length} mavi, ${bw.length} beyaz yaka)</p></div><div class="chips">${d.sys.map(s => `<span class="pill acc plain">${esc(SYS.find(x => x.id === s).name)}</span>`).join("")}</div></div>
+  <div class="kpis">
+    <div class="tile"><span class="l">Departman verimliliği</span><span class="v">${pct(sc)}</span><span class="d"><span class="pill ${band(sc).c}">${band(sc).t}</span></span></div>
+    <div class="tile"><span class="l">Mavi yaka ort. (OEE)</span><span class="v">${mv.length ? pct(avg(mv.map(e => e.s))) : "—"}</span><span class="d muted">${mv.length} kişi</span></div>
+    <div class="tile"><span class="l">Beyaz yaka ort.</span><span class="v">${bw.length ? pct(avg(bw.map(e => e.s))) : "—"}</span><span class="d muted">${bw.length} kişi</span></div>
+    <div class="tile"><span class="l">Onay bekleyen</span><span class="v">${appr.length}</span><span class="d muted">izin, mesai, talep</span></div>
+  </div>
+  <div class="split">
+    <section class="card" style="padding:0;overflow:hidden"><header style="padding:16px 18px 0"><h2>Ekip verimliliği</h2><p>Satıra tıklayınca kişinin hesap dökümü açılır</p></header>
+      <div style="overflow-x:auto"><table><thead><tr>${th("name","Ad Soyad")}${th("title","Görev")}<th>Yaka</th>${th("s","Skor","r")}<th>Durum</th><th>12 hafta</th></tr></thead><tbody>
+      ${sorted.map(e => `<tr class="click" data-act="person" data-v="${e.id}" tabindex="0"><td><b>${esc(e.name)}</b></td><td class="muted">${esc(e.title)}</td><td><span class="pill plain ${e.collar === "mavi" ? "info" : "acc"}">${e.collar === "mavi" ? "Mavi" : "Beyaz"}</span></td><td class="r num"><b>${pct(e.s)}</b></td><td><span class="pill ${band(e.s).c}">${band(e.s).t}</span></td><td>${spark(e.hist)}</td></tr>`).join("")}
+      </tbody></table></div>
+    </section>
+    <div class="stack">
+      <section class="card"><header><h2>Onay kutusu</h2></header>
+        ${appr.length ? appr.map((a, i) => `<div class="li"><div class="grow"><b>${esc(a.t)}</b><span>${esc(a.who)} · ${a.d} · <span class="mono">${a.mod}</span></span></div><button class="btn sm" data-act="appr" data-v="${i}" data-ok="1">Onayla</button><button class="btn sm bad" data-act="appr" data-v="${i}" data-ok="0">Reddet</button></div>`).join("") : `<p class="muted small">Tüm onaylar tamamlandı.</p>`}
+      </section>
+      <section class="card"><header><h2>Dikkat gerektirenler</h2></header>
+        ${flagged.length ? flagged.map(e => `<div class="li"><div class="grow"><b>${esc(e.name)}</b><span>${esc(e.title)} · ${pct(e.s)}</span></div><button class="btn sm" data-act="person" data-v="${e.id}">Gelişim planı</button></div>`).join("") : `<p class="muted small">Gelişim planı gerektiren çalışan yok.</p>`}
+      </section>
+      <section class="card"><header><h2>Departmanın modülleri</h2></header><div class="chips">${d.sys.flatMap(s => SYS.find(x => x.id === s).list.slice(0, 5).map(m => chip(m.code))).join("")}</div></section>
+    </div>
+  </div>`;
+}
+function viewDepts(){
+  return `<div class="ph"><div><div class="eyebrow">Organizasyon</div><h1>Departmanlar</h1><p class="lede">${DEPTS.length} departman, ${EMP.length} çalışan. Her kartın kendi sekmesi, ekibi, onay kutusu ve modülleri vardır.</p></div></div>
+  <div class="dcards">${DEPTS.map(d => { const s = deptScore(d.id), b = band(s), t = EMP.filter(e => e.dept === d.id);
+    return `<a class="dcard" href="#d.${d.id}"><div class="row"><h3>${esc(d.name)}</h3><span class="pill ${b.c}">${b.t}</span></div><div class="row"><span class="sc">${pct(s)}</span>${spark(t[0].hist.map((_, k) => avg(t.map(e => e.hist[k]))))}</div><div class="small muted">${esc(d.head)} · ${t.length} kişi · ${t.filter(e => e.collar === "mavi").length} mavi yaka</div></a>`; }).join("")}</div>`;
+}
+
+/* ---------- Üst yönetim ---------- */
+function viewMudur(){
+  const r = rng("kokpit"), rev = MONTHS.map((_, i) => Math.round((38 + i*1.1 + r()*9) * 1e6)), tgt = 48e6;
+  const mavi = EMP.filter(e => e.collar === "mavi"), beyaz = EMP.filter(e => e.collar === "beyaz");
+  const ds = DEPTS.map(d => ({d, s:deptScore(d.id)})).sort((a, b) => b.s - a.s);
+  return `<div class="exec">
+    <div class="ph" style="margin:0"><div><div class="eyebrow">Yönetim kokpiti · Aralık 2026 · Anadolu Oto Parça Sanayi · seri üretim, 3 bant (örnek şirket)</div><h1>Şirket bugün <span class="accent">${pct(avg(EMP.map(e => e.s)))}</span> verimlilikte çalışıyor</h1></div><a class="btn" href="#m.BI-EX" style="background:#18222C;border-color:#334150;color:#fff">Raporu aç</a></div>
+    <div class="kpis">
+      <div class="tile"><span class="l">Kasım cirosu</span><span class="v">${tl(rev[10])}</span><span class="d up">▲ %6,4 geçen aya göre</span></div>
+      <div class="tile"><span class="l">Brüt marj</span><span class="v">%23,8</span><span class="d up">▲ 0,9 puan</span></div>
+      <div class="tile"><span class="l">Bant OEE (3 hat)</span><span class="v">%71,2</span><span class="d dn">▼ 1,3 puan</span></div>
+      <div class="tile"><span class="l">Zamanında teslim</span><span class="v">%93,1</span><span class="d up">▲ 2,0 puan</span></div>
+      <div class="tile"><span class="l">Müşteri ppm</span><span class="v">412</span><span class="d up">▼ 58 ppm</span></div>
+      <div class="tile"><span class="l">Mavi / beyaz yaka</span><span class="v">${pct(avg(mavi.map(e => e.s)),0)} · ${pct(avg(beyaz.map(e => e.s)),0)}</span><span class="d" style="color:#9FB0BF">${mavi.length} / ${beyaz.length} kişi</span></div>
+    </div>
+  </div>
+  <div class="split">
+    <div class="stack">
+      <section class="card"><header><h2>Aylık ciro ve hedef</h2><p>2026, milyon ₺</p></header>${barChart(rev, MONTHS, {fmt: v => nf(v/1e6) , target: tgt, title:"2026 aylık ciro"})}</section>
+      <section class="card"><header><h2>Departman verimliliği</h2><p>Departmana tıklayıp ekibini açın</p></header>${ds.map(x => hbar(x.d.name, x.s, "#d." + x.d.id)).join("")}
+        <div class="legend" style="margin-top:10px"><span><i style="background:var(--good)"></i>≥%85 çok iyi</span><span><i style="background:var(--info)"></i>%72–85 hedefte</span><span><i style="background:var(--warn)"></i>%62–72 izlenmeli</span><span><i style="background:var(--bad)"></i>&lt;%62 gelişim planı</span></div>
+      </section>
+    </div>
+    <div class="stack">
+      <section class="card"><header><h2>Dikkat</h2></header><div class="list">
+        ${[["bad","Montaj Hattı 1 OEE iki haftadır düşüyor","PP-OEE"],["warn","OEM JIS çağrısında bu hafta 2 gecikme","PP-JIS"],["warn","3 tedarikçi faturası fiyat farkından blokajda","MM-IV"],["warn","Çelik fiyatı bütçenin %7 üzerinde","CO-PC"],["bad","Açık OEM şikâyeti: fren sesi (8D)","QM-8D"],["info","Aralık S&OP toplantısı 10 Ara","SCM-SOP"],["good","ISO 45001 denetimi bulgusuz kapandı","QM-AUD"]].map(([c, t, m]) => `<div class="li"><span class="pill ${c}">${c === "bad" ? "Kritik" : c === "warn" ? "Uyarı" : c === "good" ? "Olumlu" : "Bilgi"}</span><div class="grow"><b>${esc(t)}</b></div><a class="btn sm" href="#m.${m}">${m}</a></div>`).join("")}
+      </div></section>
+      <section class="card"><header><h2>Sistem kapsamı</h2><p>${MOD_COUNT} modül, ${SYS.length} sistem</p></header>${SYS.map(s => `<div class="hrow"><a href="#map">${esc(s.name)}</a><div class="bar"><i style="width:${(s.list.filter(m => m.active).length / s.list.length * 100).toFixed(0)}%"></i></div><b class="num" style="text-align:right">${s.list.filter(m => m.active).length}/${s.list.length}</b></div>`).join("")}</section>
+    </div>
+  </div>`;
+}
+
+/* ---------- Sistem admin ---------- */
+const INTEG = [["GİB e-Fatura / e-Defter","ok"],["Banka API (3 banka)","ok"],["SGK e-Bildirge","ok"],["IoT / SCADA ağ geçidi","ok"],["Tedarikçi EDI","warn"],["E-posta (SMTP)","ok"],["Tek oturum açma (SSO)","ok"],["Yedekleme · 03:00","ok"]];
+function viewAdmin(){
+  const roleOf = e => e.collar === "mavi" ? "mavi" : "beyaz";
+  const users = EMP.filter(e => !state.userQ || (e.name + " " + e.title + " " + DEPT[e.dept].name).toLocaleLowerCase("tr").includes(state.userQ.toLocaleLowerCase("tr")));
+  const activeCnt = Object.values(MODS).filter(m => m.active).length;
+  return `<div class="ph"><div><div class="eyebrow">Sistem yöneticisi · platform ayarları</div><h1>Kullanıcılar, yetkiler ve modüller</h1><p class="lede">Matristeki her hücreye tıklamak yetkiyi <b>— → Okur → Yazar</b> sırasıyla değiştirir. Değişiklik o rolün menüsüne hemen yansır.</p></div></div>
+  <div class="kpis">
+    <div class="tile"><span class="l">Aktif kullanıcı</span><span class="v">${EMP.length + DEPTS.length + 2}</span><span class="d muted">${EMP.length} çalışan, ${DEPTS.length} yönetici</span></div>
+    <div class="tile"><span class="l">Açık modül</span><span class="v">${activeCnt} / ${MOD_COUNT}</span><span class="d muted">${SYS.length} sistem</span></div>
+    <div class="tile"><span class="l">Entegrasyon</span><span class="v">${INTEG.filter(i => i[1] === "ok").length} / ${INTEG.length}</span><span class="d"><span class="pill warn">EDI gecikmeli</span></span></div>
+    <div class="tile"><span class="l">Son yedek</span><span class="v">03:00</span><span class="d up">Başarılı · 4,2 GB</span></div>
+  </div>
+  <section class="card" style="margin-bottom:16px"><header><h2>Rol × sistem yetki matrisi</h2><p>Mavi ve beyaz yaka, işaretli self-servis modülleri her durumda görür</p></header>
+    <div class="tw"><table class="matrix"><thead><tr><th>Rol</th>${SYS.map(s => `<th title="${esc(s.name)}">${esc(s.name.split(" ")[0].replace("&",""))}</th>`).join("")}</tr></thead><tbody>
+      ${Object.entries(ROLES).map(([k, r]) => `<tr><td><b>${r.label}</b></td>${SYS.map(s => { const v = PERMS[k][s.id]; return `<td><button class="pc ${v}" data-act="perm" data-r="${k}" data-s="${s.id}" aria-label="${r.label}, ${esc(s.name)}: ${PERM_LBL[v]}">${PERM_LBL[v]}</button></td>`; }).join("")}</tr>`).join("")}
+    </tbody></table></div>
+  </section>
+  <div class="split">
+    <section class="card" style="padding:0;overflow:hidden"><header style="padding:16px 18px 0"><h2>Kullanıcılar</h2><p>${users.length} sonuç</p></header>
+      <div class="fbar" style="padding:0 18px"><input id="u-q" type="search" placeholder="Ad, görev veya departman ara" aria-label="Kullanıcı ara" value="${esc(state.userQ)}"></div>
+      <div style="overflow-x:auto;max-height:440px"><table><thead><tr><th>Kullanıcı</th><th>Departman</th><th>Rol</th><th>Son giriş</th></tr></thead><tbody id="u-body">
+      ${users.map((e, i) => `<tr><td><b>${esc(e.name)}</b><br><span class="small muted">${esc(e.title)}</span></td><td>${esc(DEPT[e.dept].name)}</td><td><span class="pill plain ${roleOf(e) === "mavi" ? "info" : "acc"}">${ROLES[roleOf(e)].label}</span></td><td class="mono small">${String(7 + i % 9).padStart(2,"0")}:${String((i*13) % 60).padStart(2,"0")}</td></tr>`).join("")}
+      </tbody></table></div>
+    </section>
+    <div class="stack">
+      <section class="card"><header><h2>Entegrasyonlar</h2></header><div class="health">${INTEG.map(([n, s]) => `<div class="hcell"><span>${n}</span><span class="pill ${s === "ok" ? "good" : "warn"}">${s === "ok" ? "Çalışıyor" : "Gecikme"}</span></div>`).join("")}</div></section>
+      <section class="card"><header><h2>Denetim izi</h2><p>Bu oturumdaki işlemler en üstte</p></header><div class="log">${AUDIT.slice(0, 12).map(a => `<div><time>${a.t.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}</time><span><b>${esc(a.who)}</b> ${esc(a.txt)}</span></div>`).join("")}</div></section>
+    </div>
+  </div>
+  <section class="card" style="margin-top:16px"><header><h2>Modül aktivasyonu</h2><p>Kapatılan modül hiçbir rolün menüsünde görünmez</p></header>
+    <div class="grid g3">${SYS.map(s => `<div><h3 style="margin-bottom:6px">${esc(s.name)}</h3>${s.list.map(m => `<div class="li" style="padding:6px 0"><span class="mono small muted" style="min-width:64px">${m.code}</span><div class="grow">${esc(m.name)}</div><button class="sw" role="switch" aria-checked="${m.active}" aria-label="${esc(m.name)} modülü" data-act="mod-sw" data-v="${m.code}"></button></div>`).join("")}</div>`).join("")}</div>
+  </section>`;
+}
+
+/* ---------- Verimlilik ---------- */
+const CALC = {plan:480, down:40, std:4.2, qty:98, scrap:2, okr:.78, sla:.86, qual:.92, comp:.8};
+function viewEff(focus){
+  const priv = SELF_ROLES.includes(state.role);
+  const me = priv ? ME() : null;
+  const rows = EMP.filter(e => (state.effCollar === "all" || e.collar === state.effCollar) && (state.effDept === "all" || e.dept === state.effDept)).sort((a, b) => b.s - a.s);
+  const inp = (id, l, v, min, max, step, unit) => `<div class="field"><label for="c-${id}">${l} <span class="muted">(${unit})</span></label><input id="c-${id}" type="number" min="${min}" max="${max}" step="${step}" value="${v}" data-calc="${id}"></div>`;
+  const rng2 = (id, l, w) => `<div class="field"><label for="c-${id}">${l} <span class="muted">· ağırlık ${nf(w*100)}%</span> <b class="num" id="o-${id}" style="float:right">${pct(CALC[id],0)}</b></label><input id="c-${id}" type="range" min="0" max="100" value="${Math.round(CALC[id]*100)}" data-calc="${id}" style="accent-color:var(--acc)"></div>`;
+  return `<div class="ph"><div><div class="eyebrow">Verimlilik motoru · EFF</div><h1>${focus === "mavi" ? "Mavi yaka verimliliği" : focus === "beyaz" ? "Beyaz yaka verimliliği" : priv ? "Verimliliğim nasıl hesaplanıyor?" : "Mavi ve beyaz yaka verimliliği"}</h1><p class="lede">Mavi yaka üretim verisinden kişisel OEE ile, beyaz yaka hedef, teslim, kalite ve yetkinlikten ağırlıklı skorla ölçülür. Aşağıdaki hesaplayıcılara değer girin, sonuç anında değişir.</p></div></div>
+  ${me ? `<section class="card" style="margin-bottom:16px"><header><h2>${esc(me.name)} · ${esc(me.title)}</h2><span class="pill ${band(me.s).c}">${band(me.s).t}</span></header><div class="score-ring"><div class="n">${pct(me.s)}</div>${spark(me.hist, 260, 56)}</div><p class="note">Kişisel sonuçlar yalnızca sizin ve yöneticinizin ekranında görünür. Sıralama tablosu çalışan rollerine kapalıdır.</p></section>` : ""}
+  <div class="grid g2">
+    ${focus !== "beyaz" ? `<section class="card"><header><h2>Mavi yaka · kişisel OEE</h2><span class="pill info plain">Vardiya bazlı</span></header>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">${inp("plan","Planlanan süre",CALC.plan,60,720,10,"dk")}${inp("down","Duruş",CALC.down,0,400,1,"dk")}${inp("std","Standart süre",CALC.std,.1,60,.1,"dk/adet")}${inp("qty","Üretilen (iyi)",CALC.qty,0,2000,1,"adet")}${inp("scrap","Fire",CALC.scrap,0,500,1,"adet")}</div>
+      <div class="formula" id="o-mavi" style="margin-top:14px"></div></section>` : ""}
+    ${focus !== "mavi" ? `<section class="card"><header><h2>Beyaz yaka · ağırlıklı skor</h2><span class="pill acc plain">Dönem bazlı</span></header>
+      <div class="stack" style="gap:12px">${rng2("okr","Hedef gerçekleşme (OKR)",W.okr)}${rng2("sla","Zamanında teslim (SLA)",W.sla)}${rng2("qual","İş kalitesi (geri dönüşsüz iş)",W.qual)}${rng2("comp","Yetkinlik / 360°",W.comp)}</div>
+      <div class="formula" id="o-beyaz" style="margin-top:14px"></div></section>` : ""}
+  </div>
+  <section class="card" style="margin-top:16px"><header><h2>Değerlendirme bantları</h2></header><div class="legend"><span><i style="background:var(--good)"></i>%85 ve üzeri · Çok iyi (dünya standardı OEE)</span><span><i style="background:var(--info)"></i>%72–85 · Hedefte</span><span><i style="background:var(--warn)"></i>%62–72 · İzlenmeli</span><span><i style="background:var(--bad)"></i>%62 altı · Gelişim planı ve mentor ataması</span></div></section>
+  ${priv ? "" : `<section class="card" style="margin-top:16px;padding:0;overflow:hidden"><header style="padding:16px 18px 0"><h2>Şirket geneli sıralama</h2><p>${rows.length} kişi · yalnızca yöneticilere açık</p></header>
+    <div class="fbar" style="padding:0 18px"><select id="e-collar" aria-label="Yaka filtresi"><option value="all">Tüm çalışanlar</option><option value="mavi" ${state.effCollar === "mavi" ? "selected" : ""}>Mavi yaka</option><option value="beyaz" ${state.effCollar === "beyaz" ? "selected" : ""}>Beyaz yaka</option></select><select id="e-dept" aria-label="Departman filtresi"><option value="all">Tüm departmanlar</option>${DEPTS.map(d => `<option value="${d.id}" ${state.effDept === d.id ? "selected" : ""}>${esc(d.name)}</option>`).join("")}</select></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Ad Soyad</th><th>Departman</th><th>Yaka</th><th>Bileşenler</th><th class="r">Skor</th><th>12 hafta</th></tr></thead><tbody>
+    ${rows.map((e, i) => `<tr class="click" data-act="person" data-v="${e.id}" tabindex="0"><td class="num muted">${i+1}</td><td><b>${esc(e.name)}</b><br><span class="small muted">${esc(e.title)}</span></td><td>${esc(DEPT[e.dept].name)}</td><td><span class="pill plain ${e.collar === "mavi" ? "info" : "acc"}">${e.collar === "mavi" ? "Mavi" : "Beyaz"}</span></td><td class="small mono muted">${e.collar === "mavi" ? `K ${pct(e.K,0)} · P ${pct(e.P,0)} · Q ${pct(e.Q,0)}` : `OKR ${pct(e.m.okr,0)} · SLA ${pct(e.m.sla,0)}`}</td><td class="r num"><b>${pct(e.s)}</b></td><td>${spark(e.hist)}</td></tr>`).join("")}
+    </tbody></table></div></section>`}`;
+}
+function updateCalc(){
+  const om = $("#o-mavi"), ob = $("#o-beyaz");
+  if (om) {
+    const x = {plan:+CALC.plan || 1, down:+CALC.down || 0, std:+CALC.std || 0, good:+CALC.qty || 0, scrap:+CALC.scrap || 0};
+    if (x.down >= x.plan) { om.innerHTML = `<span class="err">Duruş süresi planlanan süreden küçük olmalı.</span>`; }
+    else { const c = maviScore(x), b = band(c.s);
+      om.innerHTML = `Çalışılan = ${x.plan} − ${x.down} = ${c.run} dk<br>K (kullanılabilirlik) = ${c.run} / ${x.plan} = <b>${pct(c.K)}</b><br>P (performans) = ${c.total} adet × ${nf(x.std,1)} dk / ${c.run} dk = <b>${pct(c.P)}</b>${c.total*x.std/c.run > 1 ? " (üst sınır)" : ""}<br>Q (kalite) = ${x.good} / ${c.total} = <b>${pct(c.Q)}</b><br>OEE = K × P × Q = <b>${pct(c.s)}</b> · <span class="pill ${b.c}">${b.t}</span>`; }
+  }
+  if (ob) {
+    ["okr","sla","qual","comp"].forEach(k => { const o = $("#o-" + k); if (o) o.textContent = pct(CALC[k], 0); });
+    const s = beyazScore(CALC), b = band(s);
+    ob.innerHTML = `Skor = 0,40 × ${pct(CALC.okr,0)} + 0,25 × ${pct(CALC.sla,0)} + 0,20 × ${pct(CALC.qual,0)} + 0,15 × ${pct(CALC.comp,0)}<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = <b>${pct(s)}</b> · <span class="pill ${b.c}">${b.t}</span>`;
+  }
+}
+
+/* ---------- Modül haritası ---------- */
+function viewMap(){
+  const vis = Object.values(MODS).filter(m => access(m) !== "none").length;
+  return `<div class="ph"><div><div class="eyebrow">Kapsam</div><h1>Modül haritası</h1><p class="lede">ERP, SCM, QMS, CRM, HCM, EHS ve PLM sistemlerinin tüm modülleri tek yerde: <b>${SYS.length} sistem, ${MOD_COUNT} modül</b>. Bu görünümde ${vis} modül açık; kilitli olanlar soluk gösterilir.</p></div><div class="legend"><span><i style="background:var(--acc)"></i>Erişim var</span><span><i style="background:var(--line)"></i>Bu rolde kapalı</span></div></div>
+  <div class="grid g2">${SYS.map(s => `<section class="mapsys"><header><h2>${esc(s.name)}</h2><span class="mono small muted">${esc(s.ref)} · ${s.list.length} modül</span></header><div class="chips">${s.list.map(m => { const a = access(m); return `<a class="chip ${!m.active ? "off" : a === "none" ? "lock" : ""}" href="#m.${m.code}" title="${esc(m.desc)}"><span class="mono">${m.code}</span>${esc(m.name)}${a === "none" ? " 🔒" : ""}</a>`; }).join("")}</div></section>`).join("")}</div>`;
+}
+
+/* ---------- Genel modül ekranı ---------- */
+function viewModule(code){
+  const m = MODS[code];
+  if (!m) return `<div class="lockbox"><h1>Modül bulunamadı</h1><p class="muted">"${esc(code)}" kodlu bir modül yok.</p><a class="btn p" href="#map">Modül haritasına dön</a></div>`;
+  const a = access(m);
+  if (a === "none") return `<div class="lockbox"><span class="code">${m.code}</span><h1>${esc(m.name)}</h1><p class="muted">${m.active ? `Bu modül <b>${ROLES[state.role].label}</b> görünümüne kapalı. Sistem yöneticisi Rol &amp; Yetki matrisinden "${esc(m.sys.name)}" için yetki verebilir.` : "Bu modül sistem yöneticisi tarafından kapatıldı."}</p><a class="btn p" href="#home">Ana sayfaya dön</a></div>`;
+  if (code === "EFF-BC") return viewEff("mavi");
+  if (code === "EFF-WC") return viewEff("beyaz");
+  if (code === "EFF-DP") return viewDepts();
+  if (code === "EFF-GC") return viewEff(state.role === "beyaz" ? "beyaz" : "mavi");
+  const recs = records(m);
+  const own = SELF_ROLES.includes(state.role) && m.self && PERMS[state.role][m.sys.id] === "none";
+  const list = own ? recs.filter(r => r.owner === ME().name).concat(recs.slice(0, 3)) : recs;
+  const open = list.filter(r => r.st !== "Tamamlandı" && r.st !== "Reddedildi").length;
+  const wait = list.filter(r => r.st === "Onay Bekliyor").length;
+  const doneM = list.filter(r => r.st === "Tamamlandı" && r.date.getMonth() === TODAY.getMonth()).length;
+  const rr = rng("kpi" + code), cyc = 1.2 + rr()*6, slaV = .78 + rr()*.2;
+  const tot = m.sys.unit === "tl" ? list.reduce((s, r) => s + r.val, 0) : m.sys.unit === "adet" ? list.reduce((s, r) => s + r.val, 0) : null;
+  const tab = state.modTab;
+  let body = "";
+  if (tab === "rec") body = `<div class="fbar"><input id="r-q" type="search" placeholder="Kayıt no, başlık veya sorumlu ara" aria-label="Kayıt ara" value="${esc(state.recQ)}"><select id="r-st" aria-label="Durum filtresi"><option value="">Tüm durumlar</option>${FLOW.concat("Reddedildi").map(s => `<option ${state.recSt === s ? "selected" : ""}>${s}</option>`).join("")}</select>${a === "write" ? `<button class="btn p" data-act="new" data-v="${code}">+ Yeni kayıt</button>` : `<span class="pill plain">Salt okunur</span>`}</div>
+    <div class="tw"><table><thead><tr><th>Kayıt no</th><th>Başlık</th><th>Sorumlu</th><th>Tarih</th><th class="r">${valCol(m.sys)}</th><th>Durum</th></tr></thead><tbody id="r-body"></tbody></table></div>`;
+  else if (tab === "fn") body = `<div class="grid g3">${m.subs.map((s, i) => `<div class="card"><div class="li" style="padding:0;border:0"><div class="grow"><b>${esc(s)}</b><span>${m.code}.${String(i+1).padStart(2,"0")} · ${Math.floor(4 + rng(code + s)()*40)} kayıt</span></div><button class="sw" role="switch" aria-checked="true" aria-label="${esc(s)} işlevi" data-act="sub-sw" ${a === "write" ? "" : "disabled"}></button></div></div>`).join("")}</div>`;
+  else {
+    const r2 = rng("an" + code), monthly = MONTHS.map(() => Math.floor(6 + r2()*30));
+    const dist = FLOW.concat("Reddedildi").map(s => [s, list.filter(r => r.st === s).length]);
+    body = `<div class="grid g2"><section class="card"><header><h2>Aylık kayıt adedi</h2><p>2026</p></header>${barChart(monthly, MONTHS, {title:"Aylık kayıt adedi"})}</section>
+      <section class="card"><header><h2>Durum dağılımı</h2><p>${list.length} kayıt</p></header>${dist.map(([s, n]) => `<div class="hrow"><span>${s}</span><div class="bar ${ST_CLS[s]}"><i style="width:${(n/list.length*100).toFixed(1)}%"></i></div><b class="num" style="text-align:right">${n}</b></div>`).join("")}
+      <p class="note">Ortalama çevrim süresi ${nf(cyc,1)} gün; SLA uyumu ${pct(slaV)}.</p></section></div>`;
+  }
+  return `<div class="ph"><div><div class="eyebrow"><a href="#map">${esc(m.sys.name)}</a> <span class="code">${m.code}</span> <span class="mono">${esc(m.sys.ref)}</span></div><h1>${esc(m.name)}</h1><p class="lede">${esc(m.desc)}</p></div>${own ? `<span class="pill acc">Self-servis · kendi kayıtlarınız</span>` : `<span class="pill ${a === "write" ? "good" : ""}">${a === "write" ? "Yazma yetkisi" : "Okuma yetkisi"}</span>`}</div>
+  <div class="kpis">
+    <div class="tile"><span class="l">Açık kayıt</span><span class="v">${open}</span><span class="d muted">${list.length} kayıttan</span></div>
+    <div class="tile"><span class="l">Onay bekleyen</span><span class="v">${wait}</span><span class="d ${wait > 4 ? "dn" : "muted"}">${wait > 4 ? "Birikme var" : "Normal seviye"}</span></div>
+    <div class="tile"><span class="l">Bu ay tamamlanan</span><span class="v">${doneM}</span><span class="d muted">Ort. çevrim ${nf(cyc,1)} gün</span></div>
+    <div class="tile"><span class="l">${tot !== null ? (m.sys.unit === "tl" ? "Toplam tutar" : "Toplam miktar") : "SLA uyumu"}</span><span class="v">${tot !== null ? (m.sys.unit === "tl" ? tl(tot) : nf(tot)) : pct(slaV)}</span><span class="d muted">${tot !== null ? "listelenen kayıtlar" : "son 30 gün"}</span></div>
+  </div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="${tab === "rec"}" data-act="mtab" data-v="rec">Kayıtlar</button><button role="tab" aria-selected="${tab === "fn"}" data-act="mtab" data-v="fn">İşlevler (${m.subs.length})</button><button role="tab" aria-selected="${tab === "an"}" data-act="mtab" data-v="an">Analiz</button></div>
+  ${body}`;
+}
+function renderRecRows(){
+  const tb = $("#r-body"); if (!tb) return;
+  const code = location.hash.slice(3), m = MODS[code], q = state.recQ.toLocaleLowerCase("tr");
+  const own = SELF_ROLES.includes(state.role) && m.self && PERMS[state.role][m.sys.id] === "none";
+  let list = own ? records(m).filter(r => r.owner === ME().name).concat(records(m).slice(0, 3)) : records(m);
+  list = list.filter(r => (!state.recSt || r.st === state.recSt) && (!q || (r.id + " " + r.title + " " + r.owner).toLocaleLowerCase("tr").includes(q)));
+  tb.innerHTML = list.length ? list.map(r => `<tr class="click" data-act="rec" data-v="${r.id}" tabindex="0"><td class="mono small">${r.id}</td><td><b>${esc(r.title)}</b></td><td>${esc(r.owner)}</td><td class="num">${fdate(r.date)}</td><td class="r num">${valFmt(m.sys, r.val)}</td><td><span class="pill ${ST_CLS[r.st]}">${r.st}</span></td></tr>`).join("") : `<tr><td colspan="6" class="empty">Bu filtreyle eşleşen kayıt yok. Aramayı temizleyin veya durum filtresini "Tüm durumlar" yapın.</td></tr>`;
+}
+
+/* =====================================================================
+   Drawer, modal, toast
+   ===================================================================== */
+let lastFocus = null;
+function openDrawer(html){ lastFocus = document.activeElement; const d = $("#drawer"); d.innerHTML = html; d.hidden = false; $("#scrim").hidden = false; d.querySelector(".x").focus(); }
+function closeDrawer(){ $("#drawer").hidden = true; $("#scrim").hidden = $("#side").classList.contains("open") ? false : true; if (lastFocus) lastFocus.focus(); }
+function toast(t){ const el = document.createElement("div"); el.className = "toast"; el.textContent = t; $("#toasts").appendChild(el); setTimeout(() => el.remove(), 3200); }
+
+function openRec(id){
+  const code = location.hash.slice(3), m = MODS[code], r = records(m).find(x => x.id === id); if (!r) return;
+  const a = access(m), idx = r.st === "Reddedildi" ? -1 : FLOW.indexOf(r.st), canAct = a === "write" && idx >= 0 && idx < FLOW.length - 1;
+  openDrawer(`<div class="dh"><div><div class="eyebrow"><span class="code">${m.code}</span> ${esc(m.name)}</div><h2 id="drTitle">${esc(r.title)}</h2><span class="mono small muted">${r.id}</span></div><button class="x" data-act="close" aria-label="Kapat">✕</button></div>
+  <div class="db">
+    <div><span class="pill ${ST_CLS[r.st]}">${r.st}</span></div>
+    <div class="steps" aria-label="İş akışı">${FLOW.map((s, i) => `<div class="${r.st === "Reddedildi" && i === 1 ? "rej" : i < idx ? "done" : i === idx ? "cur" : ""}">${r.st === "Reddedildi" && i === 1 ? "Reddedildi" : s}</div>`).join("")}</div>
+    <div class="kv"><div><span>Sorumlu</span><b>${esc(r.owner)}</b></div><div><span>Departman</span><b>${esc(DEPT[r.dept].name)}</b></div><div><span>Oluşturma</span><b>${r.date.toLocaleDateString("tr-TR")}</b></div><div><span>${valCol(m.sys)}</span><b>${valFmt(m.sys, r.val)}</b></div><div><span>Sistem</span><b>${esc(m.sys.name)}</b></div><div><span>Referans</span><b class="mono">${esc(m.sys.ref)}</b></div></div>
+    <div><h3 style="margin-bottom:10px">Geçmiş</h3><div class="log">${r.log.slice().reverse().map(l => `<div><time>${fdate(l.t)}</time><span><b>${esc(l.who)}</b> · ${esc(l.txt)}</span></div>`).join("")}</div></div>
+  </div>
+  <div class="df">${canAct ? `<button class="btn p" data-act="rec-next" data-v="${r.id}">${FLOW[idx+1] === "Tamamlandı" ? "Tamamla" : FLOW[idx+1] === "Onay Bekliyor" ? "Onaya gönder" : FLOW[idx+1] === "İşlemde" ? "Onayla" : "İlerlet"}</button>${idx === 1 ? `<button class="btn bad" data-act="rec-rej" data-v="${r.id}">Reddet</button>` : ""}` : `<span class="small muted">${a !== "write" ? "Bu rolde salt okunur erişim var." : "Bu kayıt kapanmış."}</span>`}<button class="btn" data-act="close" style="margin-left:auto">Kapat</button></div>`);
+}
+function openPerson(id){
+  const e = EMP.find(x => x.id === id); if (!e) return;
+  const b = band(e.s);
+  const tips = e.collar === "mavi"
+    ? [e.K < .9 && "Duruşların %40'ı malzeme beklemeden: hat besleme saatlerini planlamaya iletin.", e.P < .9 && "Standart süreye ulaşmak için usta-çırak eşleşmesi önerilir (HR-SK).", e.Q < .97 && "Fire oranı yüksek: ilgili operasyon için SPC kontrol kartı açın (QM-SPC).", "İSG tazeleme eğitimi 12 Ara'da."].filter(Boolean)
+    : [e.m.okr < .75 && "Hedeflerin bölünmesi ve iki haftalık ara görüşme önerilir (HR-PF).", e.m.sla < .8 && "Zamanında teslim düşük: iş yükü dağılımını gözden geçirin.", e.m.comp < .75 && "Yetkinlik açığı için LMS eğitim önerisi (HR-LMS).", "360° geri bildirim dönemi Ocak'ta açılıyor."].filter(Boolean);
+  openDrawer(`<div class="dh"><div><div class="eyebrow">${esc(DEPT[e.dept].name)} · ${e.collar === "mavi" ? "Mavi yaka" : "Beyaz yaka"} · Sicil ${e.id}</div><h2 id="drTitle">${esc(e.name)}</h2><span class="small muted">${esc(e.title)} · ${e.since}'ten beri · Vardiya ${e.shift}</span></div><button class="x" data-act="close" aria-label="Kapat">✕</button></div>
+  <div class="db">
+    <div class="score-ring"><div class="n">${pct(e.s)}</div><div><span class="pill ${b.c}">${b.t}</span><br><span class="small muted">departman ort. ${pct(deptScore(e.dept))}</span></div></div>
+    <div class="formula">${e.collar === "mavi"
+      ? `Plan ${e.m.plan} dk · duruş ${e.m.down} dk · std ${nf(e.m.std,1)} dk/adet<br>K = ${e.run}/${e.m.plan} = <b>${pct(e.K)}</b><br>P = ${e.total}×${nf(e.m.std,1)}/${e.run} = <b>${pct(e.P)}</b><br>Q = ${e.m.good}/${e.total} = <b>${pct(e.Q)}</b><br>OEE = <b>${pct(e.s)}</b>`
+      : `0,40×OKR ${pct(e.m.okr,0)} + 0,25×SLA ${pct(e.m.sla,0)}<br>+ 0,20×Kalite ${pct(e.m.qual,0)} + 0,15×Yetkinlik ${pct(e.m.comp,0)}<br>= <b>${pct(e.s)}</b>`}</div>
+    <div><h3 style="margin-bottom:8px">12 haftalık eğilim</h3>${barChart(e.hist.map(v => v*100), e.hist.map((_, i) => "H" + (i+1)), {fmt: v => nf(v), h:170, target:85, title:"12 haftalık verimlilik"})}</div>
+    <div><h3 style="margin-bottom:8px">Gelişim önerileri</h3><div class="list">${tips.map(t => `<div class="li"><div class="grow">${esc(t)}</div></div>`).join("")}</div></div>
+  </div>
+  <div class="df">${state.role === "mavi" || state.role === "beyaz" ? "" : `<button class="btn p" data-act="plan" data-v="${e.id}">Gelişim planı ata</button>`}<button class="btn" data-act="close" style="margin-left:auto">Kapat</button></div>`);
+}
+function openNew(code){
+  const m = MODS[code]; lastFocus = document.activeElement;
+  const pool = EMP.filter(e => m.sys.depts.includes(e.dept));
+  const md = $("#modal");
+  md.innerHTML = `<form id="nf" novalidate aria-labelledby="nfT"><h2 id="nfT">Yeni kayıt · ${esc(m.name)}</h2>
+    <div class="field"><label for="nf-t">Başlık</label><input id="nf-t" required maxlength="80" placeholder="Örn. ${esc(m.samples[0])}"></div>
+    <div class="field"><label for="nf-o">Sorumlu</label><select id="nf-o">${(SELF_ROLES.includes(state.role) ? [ME()] : pool).map(e => `<option>${esc(e.name)}</option>`).join("")}</select></div>
+    ${m.sys.unit === "prio" ? `<div class="field"><label for="nf-v">Öncelik</label><select id="nf-v">${PRIO.map(p => `<option>${p}</option>`).join("")}</select></div>` : `<div class="field"><label for="nf-v">${valCol(m.sys)} (${m.sys.unit === "tl" ? "₺" : "adet"})</label><input id="nf-v" type="number" min="1" required></div>`}
+    <div class="field"><label for="nf-n">Not</label><textarea id="nf-n" placeholder="İsteğe bağlı"></textarea></div>
+    <p class="err" id="nf-e" hidden></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-act="close-modal">Vazgeç</button><button class="btn p" type="submit">Kaydet</button></div></form>`;
+  md.hidden = false; $("#nf-t").focus();
+  $("#nf").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const t = $("#nf-t").value.trim(), vEl = $("#nf-v"), err = $("#nf-e");
+    const v = m.sys.unit === "prio" ? vEl.value : +vEl.value;
+    if (!t) { err.textContent = "Başlık boş bırakılamaz."; err.hidden = false; $("#nf-t").focus(); return; }
+    if (m.sys.unit !== "prio" && !(v > 0)) { err.textContent = valCol(m.sys) + " sıfırdan büyük bir sayı olmalı."; err.hidden = false; vEl.focus(); return; }
+    const owner = $("#nf-o").value, emp = EMP.find(e => e.name === owner) || EMP[0];
+    const pre = code.split("-")[1].toUpperCase().slice(0,4), recs = records(m);
+    const rec = {id:`${pre}-26-${5300 + recs.length}`, title:t, owner, dept:emp.dept, date:new Date(TODAY), st:"Taslak", val:v, log:[{t:new Date(TODAY), who:ME().name, txt:"Kayıt oluşturuldu"}]};
+    recs.unshift(rec); audit(`${code} ${rec.id} kaydını oluşturdu`);
+    closeModal(); state.recQ = ""; state.recSt = ""; state.modTab = "rec"; renderMain(); toast(`${rec.id} oluşturuldu · Taslak`);
+  });
+}
+function closeModal(){ $("#modal").hidden = true; $("#modal").innerHTML = ""; if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); }
+
+/* =====================================================================
+   Yönlendirme ve olaylar
+   ===================================================================== */
+function renderMain(){
+  const route = location.hash.slice(1) || "home", main = $("#main");
+  let html;
+  if (route === "home") html = {mavi:viewMavi, beyaz:viewBeyaz, dept:() => viewDept(state.dept, true), mudur:viewMudur, admin:viewAdmin}[state.role]();
+  else if (route === "eff") html = viewEff();
+  else if (route === "depts") html = SELF_ROLES.includes(state.role) ? viewLocked("Departmanlar") : viewDepts();
+  else if (route.startsWith("d.") && DEPT[route.slice(2)]) html = SELF_ROLES.includes(state.role) ? viewLocked("Departman ekranları") : viewDept(route.slice(2), false);
+  else if (route === "map") html = viewMap();
+  else if (route.startsWith("m.")) html = viewModule(route.slice(2));
+  else html = viewModule("");
+  main.innerHTML = html;
+  renderRecRows(); updateCalc();
+}
+const viewLocked = what => `<div class="lockbox"><h1>${what} çalışan görünümüne kapalı</h1><p class="muted">Ekip ve departman verileri yalnızca yöneticilere açıktır. Kendi verimliliğinizi "Verimliliğim" sayfasında görebilirsiniz.</p><a class="btn p" href="#eff">Verimliliğim</a></div>`;
+function render(){ renderRoles(); renderSide(); renderMain(); }
+
+window.addEventListener("hashchange", () => { state.modTab = "rec"; state.recQ = ""; state.recSt = ""; closeNav(); renderSide(); renderMain(); $("#main").focus({preventScroll:true}); window.scrollTo(0, 0); });
+
+function closeNav(){ $("#side").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", "false"); if ($("#drawer").hidden) $("#scrim").hidden = true; }
+$("#menuBtn").addEventListener("click", () => { const o = !$("#side").classList.contains("open"); $("#side").classList.toggle("open", o); $("#menuBtn").setAttribute("aria-expanded", String(o)); $("#scrim").hidden = !o; });
+$("#scrim").addEventListener("click", () => { if (!$("#drawer").hidden) closeDrawer(); closeNav(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { if (!$("#modal").hidden) closeModal(); else if (!$("#drawer").hidden) closeDrawer(); else closeNav(); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr.click")) { e.preventDefault(); e.target.click(); }
+});
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const v = el.dataset.v;
+  switch (el.dataset.act) {
+    case "role": state.role = v; store("evg.role", v); if (location.hash && location.hash !== "#home") location.hash = "home"; render(); toast(ROLES[v].label + " görünümü"); break;
+    case "grp": { const nx = el.nextElementSibling, o = el.getAttribute("aria-expanded") !== "true"; el.setAttribute("aria-expanded", String(o)); nx.hidden = !o; store("evg.g." + v, o ? "1" : "0"); break; }
+    case "mtab": state.modTab = v; renderMain(); break;
+    case "rec": openRec(v); break;
+    case "rec-next": case "rec-rej": {
+      const code = location.hash.slice(3), r = records(MODS[code]).find(x => x.id === v);
+      if (el.dataset.act === "rec-rej") { r.st = "Reddedildi"; r.log.push({t:new Date(TODAY), who:ME().name, txt:"Reddedildi"}); }
+      else { r.st = FLOW[FLOW.indexOf(r.st) + 1]; r.log.push({t:new Date(TODAY), who:ME().name, txt:"Durum: " + r.st}); }
+      audit(`${code} ${r.id} → ${r.st}`); toast(`${r.id} · ${r.st}`); closeDrawer(); renderMain(); break; }
+    case "new": openNew(v); break;
+    case "close": closeDrawer(); break;
+    case "close-modal": closeModal(); break;
+    case "person": openPerson(v); break;
+    case "plan": { const p = EMP.find(x => x.id === v); audit(`${p.name} için gelişim planı atadı`); toast(`${p.name} için gelişim planı oluşturuldu (HR-PF)`); closeDrawer(); break; }
+    case "wo-good": case "wo-scrap": { const w = MV.wo[+v]; if (el.dataset.act === "wo-good") w.good++; else w.scrap++; if (!w.run) { MV.wo.forEach(x => x.run = false); w.run = true; } renderMain(); break; }
+    case "wo-run": { const w = MV.wo[+v], was = w.run; MV.wo.forEach(x => x.run = false); w.run = !was; toast(`${w.no} ${w.run ? "başlatıldı" : "durduruldu"}`); renderMain(); break; }
+    case "stop-open": MV.stopOpen = !MV.stopOpen; renderMain(); break;
+    case "stop": { const now = new Date(); MV.stops.push({min:10, reason:v, t:`${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`}); MV.stopOpen = false;
+      if (v === "Arıza") { const recs = records(MODS["PM-NT"]); recs.unshift({id:`NT-26-${5400 + recs.length}`, title:"Montaj Hattı 1 · İst.7 arıza (Andon)", owner:ME().name, dept:"uretim", date:new Date(TODAY), st:"Onay Bekliyor", val:"Yüksek", log:[{t:new Date(TODAY), who:ME().name, txt:"Kayıt oluşturuldu"}]}); toast("Duruş işlendi · bakıma PM-NT kaydı açıldı"); }
+      else toast(`Duruş işlendi: ${v} (10 dk)`);
+      audit(`Hat-1 İst.7 Andon duruşu: ${v}`); renderMain(); break; }
+    case "task": { BY.tasks[+v].done = el.checked; renderMain(); const cb = $("#tk" + v); if (cb) cb.focus(); break; }
+    case "kr": { BY.krs[+v].p = Math.min(1, BY.krs[+v].p + .1); renderMain(); break; }
+    case "by-appr": { const a = BY.approvals.splice(+v, 1)[0]; audit(`${a.mod} ${a.t} → ${el.dataset.ok === "1" ? "onaylandı" : "reddedildi"}`); toast(`${a.t} ${el.dataset.ok === "1" ? "onaylandı" : "reddedildi"}`); renderMain(); break; }
+    case "dept": if (location.hash.startsWith("#d.")) location.hash = "d." + v; else { state.dept = v; renderRoles(); renderMain(); } break;
+    case "sort": state.sort = {k:v, d: state.sort.k === v ? -state.sort.d : (v === "s" ? -1 : 1)}; renderMain(); break;
+    case "appr": { const id = location.hash.startsWith("#d.") ? location.hash.slice(3) : state.dept, a = deptApprovals(id).splice(+v, 1)[0]; audit(`${a.who} · ${a.t} → ${el.dataset.ok === "1" ? "onaylandı" : "reddedildi"}`); toast(`${a.t} (${a.who}) ${el.dataset.ok === "1" ? "onaylandı" : "reddedildi"}`); renderMain(); break; }
+    case "perm": { const r = el.dataset.r, s = el.dataset.s, order = ["none","read","write"]; PERMS[r][s] = order[(order.indexOf(PERMS[r][s]) + 1) % 3]; audit(`${ROLES[r].label} · ${SYS.find(x => x.id === s).name} yetkisi → ${PERM_LBL[PERMS[r][s]]}`); renderSide(); renderMain(); $(`[data-act="perm"][data-r="${r}"][data-s="${s}"]`).focus(); break; }
+    case "mod-sw": { const m = MODS[v]; m.active = !m.active; audit(`${v} modülünü ${m.active ? "açtı" : "kapattı"}`); el.setAttribute("aria-checked", String(m.active)); renderSide(); toast(`${v} ${m.active ? "açıldı" : "kapatıldı"}`); break; }
+    case "sub-sw": { const on = el.getAttribute("aria-checked") !== "true"; el.setAttribute("aria-checked", String(on)); break; }
+  }
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.id === "r-q") { state.recQ = t.value; renderRecRows(); }
+  else if (t.id === "u-q") { state.userQ = t.value; const pos = t.selectionStart; renderMain(); const n = $("#u-q"); n.focus(); n.setSelectionRange(pos, pos); }
+  else if (t.dataset.calc) { const k = t.dataset.calc; CALC[k] = t.type === "range" ? +t.value / 100 : t.value; updateCalc(); }
+  else if (t.id === "q") search(t.value);
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "r-st") { state.recSt = t.value; renderRecRows(); }
+  else if (t.id === "e-collar") { state.effCollar = t.value; renderMain(); }
+  else if (t.id === "e-dept") { state.effDept = t.value; renderMain(); }
+});
+
+/* ---------- Arama ---------- */
+function search(q){
+  const box = $("#sres"); q = q.trim().toLocaleLowerCase("tr");
+  if (!q) { box.hidden = true; return; }
+  const hits = Object.values(MODS).filter(m => (m.code + " " + m.name + " " + m.desc + " " + m.subs.join(" ")).toLocaleLowerCase("tr").includes(q)).slice(0, 12);
+  box.innerHTML = hits.length ? hits.map((m, i) => `<a href="#m.${m.code}" class="${i ? "" : "hl"}" role="option"><span class="mono">${m.code}</span><span>${esc(m.name)}<br><span class="small muted">${esc(m.sys.name)}${access(m) === "none" ? " · bu rolde kapalı" : ""}</span></span></a>`).join("") : `<div class="empty small">"${esc(q)}" için modül bulunamadı.</div>`;
+  box.hidden = false;
+}
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter") { const a = $("#sres a"); if (a) { location.hash = a.getAttribute("href").slice(1); $("#q").value = ""; $("#sres").hidden = true; } } });
+document.addEventListener("click", e => { if (!e.target.closest(".search")) $("#sres").hidden = true; else if (e.target.closest("#sres a")) { $("#q").value = ""; $("#sres").hidden = true; } });
+
+render();
+</script>
+</body>
+</html>
